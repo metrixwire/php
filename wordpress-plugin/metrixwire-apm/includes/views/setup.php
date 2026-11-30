@@ -20,7 +20,8 @@ namespace MetrixWire\APM;
 defined( 'ABSPATH' ) || exit;
 
 // Set by Admin when MetrixWire rejected this site's credential — see below.
-$metrixwire_apm_unlinked = ! empty( $unlinked );
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view state.
+$metrixwire_apm_unlinked = ! empty( $unlinked ) || isset( $_GET['unlinked'] );
 
 // phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only view state: which panel to open.
 $metrixwire_apm_chosen = isset( $_GET['mode'] ) ? sanitize_key( wp_unslash( $_GET['mode'] ) ) : '';
@@ -32,7 +33,7 @@ if ( in_array( $metrixwire_apm_chosen, array( 'signin', 'create', 'key' ), true 
 	// Still remembering an account address means this site has been connected
 	// before and only lost its credential — signing back in returns it to the
 	// same project, where creating a second account would strand its history.
-	$metrixwire_apm_mode = '' !== $connection->account_email() ? 'signin' : 'create';
+	$metrixwire_apm_mode = ( $metrixwire_apm_unlinked || '' !== $connection->account_email() ) ? 'signin' : 'create';
 }
 
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: prefills the address a failed sign-in used.

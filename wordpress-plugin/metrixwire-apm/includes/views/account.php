@@ -62,9 +62,6 @@ $metrixwire_apm_restricted  = $connection->is_restricted() || ! empty( $status['
 			<?php if ( $metrixwire_apm_restricted ) : ?>
 				<h2><?php esc_html_e( 'Account', 'metrixwire-apm' ); ?></h2>
 				<p class="description"><?php esc_html_e( 'Email, password and alert recipients are not available from this site.', 'metrixwire-apm' ); ?></p>
-				<p class="mw-actions">
-					<a class="button button-secondary" href="<?php echo esc_url( $connection->endpoint() . '/dash' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open MetrixWire ↗', 'metrixwire-apm' ); ?></a>
-				</p>
 			<?php else : ?>
 			<h2><?php esc_html_e( 'Profile', 'metrixwire-apm' ); ?></h2>
 

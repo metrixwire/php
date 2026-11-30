@@ -4,7 +4,7 @@ Tags: apm, performance, monitoring, observability, database
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -128,6 +128,13 @@ so signing back in later picks that project up instead of starting a new one.
 6. Settings: project name, collection toggles, query capture, the endpoint in force and API key rotation.
 
 == Changelog ==
+
+= 1.4.1 =
+* A site whose connection MetrixWire no longer recognises (for example after its project was transferred)
+  now goes straight to Connect, with the right menu and an empty sign-in form, instead of showing a stale
+  address from the previous owner.
+* The Account screen of a site connected with an API key no longer shows "Open MetrixWire" twice.
+* Tested on WordPress 6.0 with PHP 8.1 and on WordPress 6.5 and 7.1.
 
 = 1.4.0 =
 * Database queries are captured automatically once the site is connected — no `wp-config.php` edit.

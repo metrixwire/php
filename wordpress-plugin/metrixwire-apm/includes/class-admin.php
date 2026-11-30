@@ -60,7 +60,7 @@ final class Admin {
 	}
 
 	public function register_menu(): void {
-		add_menu_page(
+		$top = add_menu_page(
 			__( 'MetrixWire APM', 'metrixwire-apm' ),
 			__( 'MetrixWire', 'metrixwire-apm' ),
 			'manage_options',
@@ -94,6 +94,11 @@ final class Admin {
 			array( self::PAGES['account'], __( 'Account', 'metrixwire-apm' ), __( 'Account & plan', 'metrixwire-apm' ), $this->render_account( ... ) ),
 		);
 
+		// Checked before the page renders, so a credential MetrixWire no longer
+		// recognises sends the administrator to Connect with the right menu —
+		// by the time a screen body runs, the menu has already been printed.
+		add_action( 'load-' . $top, $this->guard_link( ... ) );
+
 		foreach ( $screens as list( $slug, $label, $title, $callback ) ) {
 			// The entry sharing the parent's slug only renames the auto-generated
 			// first item — it must not re-register the callback, or WordPress runs
@@ -104,7 +109,26 @@ final class Admin {
 				continue;
 			}
 
-			add_submenu_page( self::SLUG, $title, $label, 'manage_options', $slug, $callback );
+			$hook = add_submenu_page( self::SLUG, $title, $label, 'manage_options', $slug, $callback );
+
+			if ( is_string( $hook ) ) {
+				add_action( 'load-' . $hook, $this->guard_link( ... ) );
+			}
+		}
+	}
+
+	/** Redirect to Connect when MetrixWire reports this site's token as unknown. */
+	private function guard_link(): void {
+		if ( ! $this->may_render() || ! $this->connection->is_connected() ) {
+			return;
+		}
+
+		$status = $this->client->get( '/status' );
+
+		if ( is_wp_error( $status ) && 'metrixwire_site_unlinked' === $status->get_error_code() ) {
+			$this->connection->forget_pairing();
+			wp_safe_redirect( self::url( 'dashboard', array( 'unlinked' => '1' ) ) );
+			exit;
 		}
 	}
 

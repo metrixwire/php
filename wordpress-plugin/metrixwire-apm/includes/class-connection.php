@@ -246,6 +246,9 @@ final class Connection {
 	public function forget_pairing(): void {
 		update_option( self::OPT_SITE_TOKEN, '' );
 		update_option( self::OPT_PROJECT_ID, '' );
+		// The token is usually dropped because the project moved to another account,
+		// so the address it was paired with is no longer the one to sign in with.
+		update_option( self::OPT_EMAIL, '' );
 
 		$this->flush_cache();
 	}
