@@ -170,7 +170,7 @@ require __DIR__ . '/partials/header.php';
 			<div class="mw-card">
 				<h2><?php esc_html_e( 'What happens', 'metrixwire-apm' ); ?></h2>
 				<ol class="mw-steps">
-					<li><?php esc_html_e( 'A project and API key are created for this site.', 'metrixwire-apm' ); ?></li>
+					<li><?php esc_html_e( 'This site is linked to a MetrixWire project.', 'metrixwire-apm' ); ?></li>
 					<li><?php esc_html_e( 'Requests and database queries are traced from the next page view.', 'metrixwire-apm' ); ?></li>
 					<li><?php esc_html_e( 'Issues appear here in wp-admin.', 'metrixwire-apm' ); ?></li>
 				</ol>

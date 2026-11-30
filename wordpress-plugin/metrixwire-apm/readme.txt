@@ -4,7 +4,7 @@ Tags: apm, performance, monitoring, observability, database
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -128,6 +128,12 @@ so signing back in later picks that project up instead of starting a new one.
 6. Settings: project name, collection toggles, query capture, the endpoint in force and API key rotation.
 
 == Changelog ==
+
+= 1.4.2 =
+* A token MetrixWire no longer recognises is now checked on every screen without the one-minute cache,
+  so a site whose project was just transferred always lands on Connect with the right menu.
+* The Connect screen's steps no longer claim a project is created when you sign in or use an API key.
+* Tested on WordPress 6.0 (PHP 8.1), 6.5 (PHP 8.2) and 7.1 (PHP 8.3).
 
 = 1.4.1 =
 * A site whose connection MetrixWire no longer recognises (for example after its project was transferred)

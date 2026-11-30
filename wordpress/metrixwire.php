@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MetrixWire
  * Description: Zero-config APM for WordPress — traces each request and its database queries.
- * Version: 1.4.1
+ * Version: 1.4.2
  * License: MIT
  *
  * Install: drop this file into wp-content/mu-plugins/ (must-use, always active).

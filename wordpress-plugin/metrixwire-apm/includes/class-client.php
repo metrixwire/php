@@ -81,6 +81,18 @@ final class Client {
 	}
 
 	/**
+	 * Ask whether MetrixWire still recognises this site's token — never cached.
+	 *
+	 * Only the "unknown token" answer matters to callers; a server too old to
+	 * have the endpoint answers 404, which reads as an ordinary error.
+	 *
+	 * @return array<string, mixed>|\WP_Error
+	 */
+	public function ping() {
+		return $this->request( 'GET', $this->url( '/ping' ), null );
+	}
+
+	/**
 	 * POST/PATCH/DELETE — a write, so never cached, and it drops the read cache
 	 * so the screen that rendered next doesn't show what was just changed away.
 	 *

@@ -123,12 +123,24 @@ final class Admin {
 			return;
 		}
 
-		$status = $this->client->get( '/status' );
+		// Not the cached /status: a token revoked a few seconds ago must be seen now.
+		// A good answer is remembered briefly so a burst of screens costs one call.
+		$flag = 'metrixwire_apm_ping_' . md5( substr( $this->connection->site_token(), -8 ) );
 
-		if ( is_wp_error( $status ) && 'metrixwire_site_unlinked' === $status->get_error_code() ) {
+		if ( false !== get_transient( $flag ) ) {
+			return;
+		}
+
+		$result = $this->client->ping();
+
+		if ( is_wp_error( $result ) && 'metrixwire_site_unlinked' === $result->get_error_code() ) {
 			$this->connection->forget_pairing();
 			wp_safe_redirect( self::url( 'dashboard', array( 'unlinked' => '1' ) ) );
 			exit;
+		}
+
+		if ( ! is_wp_error( $result ) ) {
+			set_transient( $flag, 1, 10 );
 		}
 	}
 
