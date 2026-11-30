@@ -92,7 +92,7 @@ $metrixwire_apm_route    = (string) ( $query['route'] ?? '' );
 	<?php if ( empty( $metrixwire_apm_items ) ) : ?>
 		<div class="mw-card mw-empty">
 			<p><strong><?php esc_html_e( 'No issues match these filters.', 'metrixwire-apm' ); ?></strong></p>
-			<p class="description"><?php esc_html_e( 'A quiet site is a good sign — widen the time range if you expected results.', 'metrixwire-apm' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Nothing here. Try a wider time range.', 'metrixwire-apm' ); ?></p>
 		</div>
 	<?php else : ?>
 		<table class="widefat striped mw-table">

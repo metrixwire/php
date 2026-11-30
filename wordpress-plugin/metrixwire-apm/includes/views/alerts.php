@@ -76,7 +76,7 @@ $metrixwire_apm_rules = is_array( $rules ) ? $rules : array();
 		<h2><?php esc_html_e( 'Rules covering this site', 'metrixwire-apm' ); ?></h2>
 
 		<?php if ( empty( $metrixwire_apm_rules ) ) : ?>
-			<p class="description"><?php esc_html_e( 'No alert rules yet — this site is monitored, but nobody is being told.', 'metrixwire-apm' ); ?></p>
+			<p class="description"><?php esc_html_e( 'No alert rules yet. Add one to get notified.', 'metrixwire-apm' ); ?></p>
 		<?php else : ?>
 			<table class="widefat striped mw-table">
 				<thead>

@@ -4,7 +4,7 @@ Tags: apm, performance, monitoring, observability, database
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -12,20 +12,23 @@ Zero-config APM for WordPress — one click to start, then trace every request a
 
 == Description ==
 
-MetrixWire APM traces every WordPress request end-to-end: response time, status, and (when `SAVEQUERIES`
-is enabled) each `$wpdb` query as its own span. Detectors flag N+1 queries, slow endpoints, slow queries,
+MetrixWire APM traces every WordPress request end-to-end: response time, status, and each `$wpdb` query
+as its own span. Detectors flag N+1 queries, slow endpoints, slow queries,
 `SELECT *`, query floods and unhandled exceptions in the traces this plugin sends.
 
-Setup is one button. Open **MetrixWire → Connect** and click **Start monitoring**: the plugin creates your
-MetrixWire workspace, its project and its API key for you. No email address, no password, no URL to enter —
-add an email and password later, under **Account**, whenever you want to sign in on the web too.
+Setup is one button. Click **Quick start monitoring** in the banner or under **MetrixWire → Connect**: the
+plugin creates your MetrixWire workspace, its project and its API key for you. No email address, no password,
+no URL to enter — add an email and password later, under **Account**.
+
+Already have an account, or several sites? Sign in, or paste a project's API key, to connect the site to it
+instead. A site that started with a quick start can be moved to an existing account from **Account**.
 
 From then on everything lives in wp-admin:
 
 * **Dashboard** — issue counts and their 7-day trend, a per-day chart, top issues, worst-affected routes, plan usage.
 * **Issues** — every detection, filterable by severity, time range and route, with a detail view showing the sample request and each database query as a waterfall.
 * **Alerts** — email or webhook rules for this site, with a test send.
-* **Settings** — project name, collection toggles, API key rotation, `SAVEQUERIES` status.
+* **Settings** — project name, collection toggles, query capture, API key rotation.
 * **Account** — set the account's email and password, see its plan and this month's trace usage, sign the site out.
 
 A single **Open MetrixWire** button signs you into the full dashboard in a browser tab when you want it —
@@ -45,8 +48,8 @@ starts without an email address. If you later set one from the Account screen, o
 already have, that address and password are sent too — the password is verified remotely and is never
 stored on this site.
 
-**While connected**, each request sends the HTTP method, path, response status and duration, and — when
-`SAVEQUERIES` is enabled — the SQL text and duration of each database query. The admin screens read this
+**While connected**, each request sends the HTTP method, path, response status and duration, and the SQL text
+and duration of each database query (switch this off under Settings → "Capture database queries"). The admin screens read this
 site's own monitoring data back from the same service. Nothing is sent before you connect, and nothing is
 sent while the "Send traces from this site" toggle is off. Traces leave the site on the `shutdown` hook,
 after the response has already reached the visitor.
@@ -57,8 +60,7 @@ Service terms: https://metrixwire.com/terms — Privacy policy: https://metrixwi
 
 1. Install through **Plugins → Add New**, or upload the `metrixwire-apm` folder to `/wp-content/plugins/`.
 2. Activate the plugin through the **Plugins** menu.
-3. Go to **MetrixWire → Connect** and click **Start monitoring**. That's the whole setup.
-4. Optionally add `define( 'SAVEQUERIES', true );` to `wp-config.php` to capture per-query spans.
+3. Click **Quick start monitoring** in the banner (or go to **MetrixWire → Connect**). That's the whole setup.
 
 == Frequently Asked Questions ==
 
@@ -91,8 +93,9 @@ need a connection, since reading data back takes its own credential.
 
 = Why aren't database query spans showing up? =
 
-`SAVEQUERIES` must be defined as a constant in `wp-config.php`; WordPress reads it before any plugin loads,
-so it can't be turned on from a settings screen at runtime.
+Once the site is connected the plugin turns on WordPress's query log (`SAVEQUERIES`) itself, as early as a plugin
+can, so nothing needs editing. It cannot do so if `wp-config.php` or another plugin already set `SAVEQUERIES` to
+`false` — Settings shows "Blocked" in that case. Queries that ran before this plugin loaded are not captured.
 
 = Does this slow down my site? =
 
@@ -122,9 +125,19 @@ so signing back in later picks that project up instead of starting a new one.
 3. Issues: every detection on this site, filterable by severity, time range and route.
 4. Issue detail: what was detected, a suggested fix, and the sample request with each database query as a waterfall.
 5. Alerts: email or webhook rules for this site, with a test send.
-6. Settings: project name, collection toggles, the endpoint in force, API key rotation and SAVEQUERIES status.
+6. Settings: project name, collection toggles, query capture, the endpoint in force and API key rotation.
 
 == Changelog ==
+
+= 1.4.0 =
+* Database queries are captured automatically once the site is connected — no `wp-config.php` edit.
+  Turn it off under Settings if you prefer.
+* A set-up banner appears across wp-admin until the site is monitored, with one-click **Quick start
+  monitoring**. "Remind me later" hides it for 3 days.
+* Connect an existing account by signing in or by pasting a project's API key. A key-only connection
+  cannot change the account, its alert recipients or open the dashboard from wp-admin.
+* Move a site started with Quick start into an existing account from **Account**, keeping its history.
+* Shorter wording throughout.
 
 = 1.3.1 =
 * Signing a site out and pressing "Start monitoring" again now reconnects it to the same MetrixWire

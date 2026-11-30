@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 $metrixwire_apm_title  = __( 'Settings', 'metrixwire-apm' );
 $metrixwire_apm_screen = 'settings';
-$metrixwire_apm_intro  = __( 'Everything about this site’s monitoring, editable here.', 'metrixwire-apm' );
+$metrixwire_apm_intro  = __( 'How this site is monitored.', 'metrixwire-apm' );
 
 require __DIR__ . '/partials/header.php';
 
@@ -36,7 +36,7 @@ View::maybe_error( $status );
 				<?php
 				printf(
 					/* translators: 1: METRIXWIRE_* constant prefix, 2: wp-config.php file name. */
-					esc_html__( 'One or more %1$s constants are defined in %2$s. Those values win, and the fields they cover are shown read-only below.', 'metrixwire-apm' ),
+					esc_html__( '%1$s constants in %2$s take priority and are read-only below.', 'metrixwire-apm' ),
 					'<code>METRIXWIRE_*</code>',
 					'<code>wp-config.php</code>'
 				);
@@ -77,10 +77,18 @@ View::maybe_error( $status );
 
 		<p class="mw-field mw-field--check">
 			<label>
+				<input type="checkbox" name="capture_queries" value="1" <?php checked( $connection->capture_queries() ); ?>>
+				<?php esc_html_e( 'Capture database queries', 'metrixwire-apm' ); ?>
+			</label>
+			<span class="description"><?php esc_html_e( 'Applies from the next page load.', 'metrixwire-apm' ); ?></span>
+		</p>
+
+		<p class="mw-field mw-field--check">
+			<label>
 				<input type="checkbox" name="is_active" value="1" <?php checked( $metrixwire_apm_is_active ); ?>>
 				<?php esc_html_e( 'Accept traces in MetrixWire', 'metrixwire-apm' ); ?>
 			</label>
-			<span class="description"><?php esc_html_e( 'Turning this off makes MetrixWire reject this project’s traces, wherever they come from.', 'metrixwire-apm' ); ?></span>
+			<span class="description"><?php esc_html_e( 'Off: MetrixWire rejects this project’s traces from anywhere.', 'metrixwire-apm' ); ?></span>
 		</p>
 
 		<p class="mw-actions">
@@ -146,32 +154,32 @@ View::maybe_error( $status );
 				<?php Actions::nonce_field(); ?>
 				<input type="hidden" name="action" value="metrixwire_apm_rotate_key">
 				<button type="submit" class="button button-secondary"><?php esc_html_e( 'Rotate API key', 'metrixwire-apm' ); ?></button>
-				<span class="description"><?php esc_html_e( 'Issues a new key and stores it here in one step.', 'metrixwire-apm' ); ?></span>
+				<span class="description"><?php esc_html_e( 'Issues a new key and saves it here.', 'metrixwire-apm' ); ?></span>
 			</form>
 		<?php endif; ?>
 	</div>
 
+	<?php $metrixwire_apm_capture = Tracer::capture_state( $connection ); ?>
 	<div class="mw-card">
-		<h2><?php esc_html_e( 'Database query capture', 'metrixwire-apm' ); ?></h2>
-		<p>
-			<?php
-			printf(
-				/* translators: 1: SAVEQUERIES constant, 2: wp-config.php file name. */
-				esc_html__( 'Per-query spans require WordPress’s %1$s constant, which can only be set in %2$s — WordPress reads it before plugins load:', 'metrixwire-apm' ),
-				'<code>SAVEQUERIES</code>',
-				'<code>wp-config.php</code>'
-			);
-			?>
+		<h2><?php esc_html_e( 'Database queries', 'metrixwire-apm' ); ?></h2>
+		<p class="description">
+			<?php esc_html_e( 'Each query is sent as its own span, with its SQL text and duration. WordPress logs them in memory while on.', 'metrixwire-apm' ); ?>
 		</p>
-		<pre>define( 'SAVEQUERIES', true );</pre>
 		<p>
-			<?php esc_html_e( 'Current status:', 'metrixwire-apm' ); ?>
-			<?php if ( defined( 'SAVEQUERIES' ) && SAVEQUERIES ) : ?>
-				<strong class="mw-ok"><?php esc_html_e( 'enabled', 'metrixwire-apm' ); ?></strong>
-				— <?php esc_html_e( 'queries are being captured.', 'metrixwire-apm' ); ?>
+			<?php if ( 'on' === $metrixwire_apm_capture ) : ?>
+				<strong class="mw-ok"><?php esc_html_e( 'On', 'metrixwire-apm' ); ?></strong>
+			<?php elseif ( 'blocked' === $metrixwire_apm_capture ) : ?>
+				<strong class="mw-warn"><?php esc_html_e( 'Blocked', 'metrixwire-apm' ); ?></strong>
+				— <?php
+				printf(
+					/* translators: 1: SAVEQUERIES constant, 2: wp-config.php file name. */
+					esc_html__( '%1$s is set to false in %2$s or by another plugin.', 'metrixwire-apm' ),
+					'<code>SAVEQUERIES</code>',
+					'<code>wp-config.php</code>'
+				);
+				?>
 			<?php else : ?>
-				<strong class="mw-warn"><?php esc_html_e( 'disabled', 'metrixwire-apm' ); ?></strong>
-				— <?php esc_html_e( 'traces are still sent, without per-query spans.', 'metrixwire-apm' ); ?>
+				<strong class="mw-warn"><?php esc_html_e( 'Off', 'metrixwire-apm' ); ?></strong>
 			<?php endif; ?>
 		</p>
 	</div>
@@ -180,7 +188,7 @@ View::maybe_error( $status );
 		<?php
 		printf(
 			/* translators: %s: link to the plugin's Account screen. */
-			esc_html__( 'Signing this site out of MetrixWire lives on the %s screen.', 'metrixwire-apm' ),
+			esc_html__( 'To sign this site out, go to %s.', 'metrixwire-apm' ),
 			'<a href="' . esc_url( Admin::url( 'account' ) ) . '">' . esc_html__( 'Account', 'metrixwire-apm' ) . '</a>'
 		);
 		?>

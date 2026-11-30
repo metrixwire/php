@@ -25,6 +25,34 @@ final class Tracer {
 		$this->connection = $connection;
 	}
 
+	/**
+	 * Turn on WordPress's query log for this request.
+	 *
+	 * WordPress never defines SAVEQUERIES itself, so a plugin that loads early
+	 * can — and the log then covers every query from here on. Only when this
+	 * site is actually tracing and the administrator hasn't opted out, and never
+	 * over a wp-config.php that already decided either way.
+	 */
+	public static function enable_query_capture( Connection $connection ): void {
+		if ( defined( 'SAVEQUERIES' ) || ! $connection->is_tracing() || ! $connection->capture_queries() ) {
+			return;
+		}
+
+		define( 'SAVEQUERIES', true );
+	}
+
+	/**
+	 * Where query capture stands: `on`, `off` (switched off in Settings) or
+	 * `blocked` (wp-config.php, or another plugin, set SAVEQUERIES to false).
+	 */
+	public static function capture_state( Connection $connection ): string {
+		if ( defined( 'SAVEQUERIES' ) ) {
+			return SAVEQUERIES ? 'on' : 'blocked';
+		}
+
+		return $connection->capture_queries() && $connection->is_tracing() ? 'on' : 'off';
+	}
+
 	public function register(): void {
 		// Every value comes from Connection, which already resolves wp-config.php
 		// constants over saved options — so a constant-configured site and a

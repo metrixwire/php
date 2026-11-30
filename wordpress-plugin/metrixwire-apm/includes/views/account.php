@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 $metrixwire_apm_title  = __( 'Account & plan', 'metrixwire-apm' );
 $metrixwire_apm_screen = 'billing';
-$metrixwire_apm_intro  = __( 'The MetrixWire account this site reports to.', 'metrixwire-apm' );
+$metrixwire_apm_intro  = __( 'The account this site reports to.', 'metrixwire-apm' );
 
 require __DIR__ . '/partials/header.php';
 
@@ -34,26 +34,38 @@ $metrixwire_apm_quota   = isset( $metrixwire_apm_plan['maxTracesPerMonth'] ) ? (
 $metrixwire_apm_price   = isset( $metrixwire_apm_plan['priceCents'] ) ? (int) $metrixwire_apm_plan['priceCents'] : null;
 $metrixwire_apm_feature = isset( $metrixwire_apm_plan['features'] ) && is_array( $metrixwire_apm_plan['features'] ) ? $metrixwire_apm_plan['features'] : array();
 $metrixwire_apm_provisional = ! empty( $metrixwire_apm_owner['isProvisional'] );
+$metrixwire_apm_restricted  = $connection->is_restricted() || ! empty( $status['restricted'] );
 ?>
 
-	<?php if ( $metrixwire_apm_provisional ) : ?>
+	<?php if ( $metrixwire_apm_restricted ) : ?>
+		<div class="notice notice-info">
+			<p><?php esc_html_e( 'Connected with an API key. Manage the account itself on metrixwire.com.', 'metrixwire-apm' ); ?></p>
+		</div>
+	<?php elseif ( $metrixwire_apm_provisional ) : ?>
 		<div class="notice notice-info">
 			<p>
-				<strong><?php esc_html_e( 'This account has no email or password yet.', 'metrixwire-apm' ); ?></strong>
-				<?php esc_html_e( 'Monitoring works without them. Add both below to be able to sign in on metrixwire.com directly, and to recover the account if you lose access to this site.', 'metrixwire-apm' ); ?>
+				<strong><?php esc_html_e( 'No email yet.', 'metrixwire-apm' ); ?></strong>
+				<?php esc_html_e( 'Monitoring works as is. Add an email and password to sign in on metrixwire.com.', 'metrixwire-apm' ); ?>
 			</p>
 		</div>
 	<?php elseif ( isset( $metrixwire_apm_owner['emailVerified'] ) && ! $metrixwire_apm_owner['emailVerified'] ) : ?>
 		<div class="notice notice-warning">
 			<p>
-				<strong><?php esc_html_e( 'Email not verified yet.', 'metrixwire-apm' ); ?></strong>
-				<?php esc_html_e( 'Everything keeps working — follow the link in the email MetrixWire sent to confirm the address.', 'metrixwire-apm' ); ?>
+				<strong><?php esc_html_e( 'Email not verified.', 'metrixwire-apm' ); ?></strong>
+				<?php esc_html_e( 'Follow the link in the email we sent.', 'metrixwire-apm' ); ?>
 			</p>
 		</div>
 	<?php endif; ?>
 
 	<div class="mw-grid mw-grid--split">
 		<div class="mw-card">
+			<?php if ( $metrixwire_apm_restricted ) : ?>
+				<h2><?php esc_html_e( 'Account', 'metrixwire-apm' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Email, password and alert recipients are not available from this site.', 'metrixwire-apm' ); ?></p>
+				<p class="mw-actions">
+					<a class="button button-secondary" href="<?php echo esc_url( $connection->endpoint() . '/dash' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open MetrixWire ↗', 'metrixwire-apm' ); ?></a>
+				</p>
+			<?php else : ?>
 			<h2><?php esc_html_e( 'Profile', 'metrixwire-apm' ); ?></h2>
 
 			<form class="mw-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -68,8 +80,8 @@ $metrixwire_apm_provisional = ! empty( $metrixwire_apm_owner['isProvisional'] );
 					<span class="description">
 						<?php
 						echo $metrixwire_apm_provisional
-							? esc_html__( 'Not set yet. Changing it sends a verification link.', 'metrixwire-apm' )
-							: esc_html__( 'Changing it sends a verification link to the new address.', 'metrixwire-apm' );
+							? esc_html__( 'Not set. We’ll send a verification link.', 'metrixwire-apm' )
+							: esc_html__( 'A change is verified by email.', 'metrixwire-apm' );
 						?>
 					</span>
 				</p>
@@ -78,7 +90,7 @@ $metrixwire_apm_provisional = ! empty( $metrixwire_apm_owner['isProvisional'] );
 					<label for="mw-account-password"><?php esc_html_e( 'Password', 'metrixwire-apm' ); ?></label>
 					<input type="password" id="mw-account-password" name="password" class="regular-text"
 						autocomplete="new-password" minlength="8"
-						placeholder="<?php esc_attr_e( 'Leave empty to keep the current one', 'metrixwire-apm' ); ?>">
+						placeholder="<?php esc_attr_e( 'Leave empty to keep it', 'metrixwire-apm' ); ?>">
 					<span class="description"><?php esc_html_e( 'At least 8 characters.', 'metrixwire-apm' ); ?></span>
 				</p>
 
@@ -86,8 +98,8 @@ $metrixwire_apm_provisional = ! empty( $metrixwire_apm_owner['isProvisional'] );
 					<button type="submit" class="button button-primary">
 						<?php
 						echo $metrixwire_apm_provisional
-							? esc_html__( 'Save & finish setup', 'metrixwire-apm' )
-							: esc_html__( 'Save profile', 'metrixwire-apm' );
+							? esc_html__( 'Save', 'metrixwire-apm' )
+							: esc_html__( 'Save', 'metrixwire-apm' );
 						?>
 					</button>
 				</p>
@@ -115,8 +127,9 @@ $metrixwire_apm_provisional = ! empty( $metrixwire_apm_owner['isProvisional'] );
 			</table>
 
 			<p class="description">
-				<?php esc_html_e( 'Anyone who can administer this WordPress site can open this MetrixWire account with the button above.', 'metrixwire-apm' ); ?>
+				<?php esc_html_e( 'Anyone who administers this site can open this account.', 'metrixwire-apm' ); ?>
 			</p>
+			<?php endif; ?>
 		</div>
 
 		<div class="mw-card">
@@ -157,7 +170,7 @@ $metrixwire_apm_provisional = ! empty( $metrixwire_apm_owner['isProvisional'] );
 					<?php
 					printf(
 						/* translators: %s: number of traces recorded this month. */
-						esc_html__( '%s traces this month — no limit on this plan.', 'metrixwire-apm' ),
+						esc_html__( '%s traces this month. No limit.', 'metrixwire-apm' ),
 						esc_html( number_format_i18n( $metrixwire_apm_traces ) )
 					);
 					?>
@@ -172,25 +185,59 @@ $metrixwire_apm_provisional = ! empty( $metrixwire_apm_owner['isProvisional'] );
 				</ul>
 			<?php endif; ?>
 
-			<p class="mw-actions">
-				<a class="button button-primary" href="<?php echo esc_url( Actions::action_url( 'metrixwire_apm_sso', array( 'destination' => 'billing' ) ) ); ?>">
-					<?php esc_html_e( 'Manage plan & billing ↗', 'metrixwire-apm' ); ?>
-				</a>
-			</p>
-			<p class="description">
-				<?php esc_html_e( 'Payment is handled by MetrixWire’s checkout — the button signs you in and takes you straight there.', 'metrixwire-apm' ); ?>
-			</p>
+			<?php if ( ! $metrixwire_apm_restricted ) : ?>
+				<p class="mw-actions">
+					<a class="button button-primary" href="<?php echo esc_url( Actions::action_url( 'metrixwire_apm_sso', array( 'destination' => 'billing' ) ) ); ?>">
+						<?php esc_html_e( 'Plan & billing ↗', 'metrixwire-apm' ); ?>
+					</a>
+				</p>
+			<?php endif; ?>
 		</div>
 	</div>
+
+	<?php if ( $metrixwire_apm_provisional ) : ?>
+		<div class="mw-card">
+			<h2><?php esc_html_e( 'Move to an existing account', 'metrixwire-apm' ); ?></h2>
+			<p class="description"><?php esc_html_e( 'Running several sites? Keep them all in one account.', 'metrixwire-apm' ); ?></p>
+
+			<form class="mw-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<?php Actions::nonce_field(); ?>
+				<input type="hidden" name="action" value="metrixwire_apm_connect">
+				<input type="hidden" name="mode" value="signin">
+				<p class="mw-field">
+					<label for="mw-move-email"><?php esc_html_e( 'Email address', 'metrixwire-apm' ); ?></label>
+					<input type="email" id="mw-move-email" name="email" class="regular-text" required autocomplete="email">
+				</p>
+				<p class="mw-field">
+					<label for="mw-move-password"><?php esc_html_e( 'Password', 'metrixwire-apm' ); ?></label>
+					<input type="password" id="mw-move-password" name="password" class="regular-text" required autocomplete="current-password">
+					<span class="description"><?php esc_html_e( 'This site’s data moves with it.', 'metrixwire-apm' ); ?></span>
+				</p>
+				<p class="mw-actions"><button type="submit" class="button button-secondary"><?php esc_html_e( 'Move with password', 'metrixwire-apm' ); ?></button></p>
+			</form>
+
+			<form class="mw-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<?php Actions::nonce_field(); ?>
+				<input type="hidden" name="action" value="metrixwire_apm_connect">
+				<input type="hidden" name="mode" value="key">
+				<p class="mw-field">
+					<label for="mw-move-key"><?php esc_html_e( 'Or an API key', 'metrixwire-apm' ); ?></label>
+					<input type="text" id="mw-move-key" name="api_key" class="regular-text code" required placeholder="mw_…" autocomplete="off" spellcheck="false">
+					<span class="description"><?php esc_html_e( 'Reports to that project instead. What was collected so far is discarded.', 'metrixwire-apm' ); ?></span>
+				</p>
+				<p class="mw-actions"><button type="submit" class="button button-secondary"><?php esc_html_e( 'Use API key', 'metrixwire-apm' ); ?></button></p>
+			</form>
+		</div>
+	<?php endif; ?>
 
 	<div class="mw-card mw-card--danger">
 		<h2><?php esc_html_e( 'Sign out', 'metrixwire-apm' ); ?></h2>
 		<p class="description">
-			<?php esc_html_e( 'Stops tracing and removes this site’s credentials, so you can connect it to a different MetrixWire account. Your project and its history are kept — signing back in picks them up again.', 'metrixwire-apm' ); ?>
+			<?php esc_html_e( 'Stops tracing and removes this site’s credentials. Your project and history are kept.', 'metrixwire-apm' ); ?>
 		</p>
 		<?php if ( $metrixwire_apm_provisional ) : ?>
 			<p class="description mw-warn">
-				<?php esc_html_e( 'This account has no email or password yet. After signing out, the only way back into it is “Start monitoring” on this same site — set both above first if you might need it from anywhere else.', 'metrixwire-apm' ); ?>
+				<?php esc_html_e( 'No email is set. Set one first, or you can only get back in from this site.', 'metrixwire-apm' ); ?>
 			</p>
 		<?php endif; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"

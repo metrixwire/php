@@ -62,11 +62,10 @@ Two options, same underlying SDK:
   ```php
   define('METRIXWIRE_KEY', 'mw_xxx');
   define('METRIXWIRE_ENDPOINT', 'https://metrixwire.com');
-  define('SAVEQUERIES', true); // required for per-query spans
   ```
 
-Both variants read `SAVEQUERIES` the same way — it must be a `wp-config.php` constant, since WordPress
-reads it before any plugin (mu or regular) loads.
+Both variants turn `SAVEQUERIES` on themselves when tracing is active, so per-query spans need no
+`wp-config.php` change. A `wp-config.php` that already defines it (either way) wins.
 
 ## Native PHP (no framework) — fully automatic
 

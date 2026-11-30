@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MetrixWire
  * Description: Zero-config APM for WordPress — traces each request and its database queries.
- * Version: 1.3.1
+ * Version: 1.4.0
  * License: MIT
  *
  * Install: drop this file into wp-content/mu-plugins/ (must-use, always active).
@@ -10,7 +10,6 @@
  *
  *   define('METRIXWIRE_KEY', 'mw_xxx');
  *   define('METRIXWIRE_ENDPOINT', 'https://metrixwire.com');
- *   define('SAVEQUERIES', true); // required for per-query spans
  *
  * SDK autoloading: set METRIXWIRE_AUTOLOAD to your composer autoload.php, or
  * install the SDK so vendor/autoload.php is discoverable below.
@@ -47,12 +46,19 @@ if (! MetrixWire::isEnabled()) {
     return;
 }
 
+// WordPress never defines SAVEQUERIES itself, so turning it on here — before any
+// regular plugin loads — makes $wpdb log every query from now on. A wp-config.php
+// that already decided either way is left alone.
+if (! defined('SAVEQUERIES')) {
+    define('SAVEQUERIES', true);
+}
+
 $metrixwireMethod = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $metrixwirePath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 MetrixWire::startTrace($metrixwireMethod.' '.$metrixwirePath, $metrixwireMethod);
 
 // WordPress fires `shutdown` after the response is sent. Harvest $wpdb->queries
-// (populated only when SAVEQUERIES is on) and close the trace.
+// (populated because SAVEQUERIES is on) and close the trace.
 add_action('shutdown', static function (): void {
     global $wpdb;
     if (isset($wpdb->queries) && is_array($wpdb->queries)) {

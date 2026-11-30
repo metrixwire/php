@@ -102,7 +102,7 @@ $metrixwire_apm_slowest = max( $metrixwire_apm_slowest, 0.001 );
 
 			<?php if ( empty( $metrixwire_apm_spans ) ) : ?>
 				<p class="description">
-					<?php esc_html_e( 'This trace has no spans. Enable SAVEQUERIES to capture each database query as its own span.', 'metrixwire-apm' ); ?>
+					<?php esc_html_e( 'No database queries were captured for this trace.', 'metrixwire-apm' ); ?>
 				</p>
 			<?php else : ?>
 				<ul class="mw-waterfall">

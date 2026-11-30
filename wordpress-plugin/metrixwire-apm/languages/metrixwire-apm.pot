@@ -1,125 +1,147 @@
 # Copyright (C) 2026 PlatkaDigital
-# This file is distributed under the MIT license.
+# This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: MetrixWire APM 1.3.1\n"
-"Report-Msgid-Bugs-To: https://metrixwire.com\n"
-"Last-Translator: PlatkaDigital <hello@platkadigital.com>\n"
-"Language-Team: PlatkaDigital <hello@platkadigital.com>\n"
+"Project-Id-Version: MetrixWire APM 1.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/metrixwire-apm\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T00:00:00+00:00\n"
+"POT-Creation-Date: 2026-11-30T08:05:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: xgettext\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: metrixwire-apm\n"
 
-#: includes/class-actions.php:106
-msgid "Enter the email and password of your MetrixWire account."
-msgstr ""
-
-#: includes/class-actions.php:116
-msgid "Setup could not be confirmed. Try again from the MetrixWire screen."
-msgstr ""
-
-#. translators: %s: the MetrixWire project name this site is now sending to.
-#: includes/class-actions.php:141
-#, php-format
-msgid ""
-"Connected. This site now reports to the “%s” project — traces start with the "
-"next page view."
-msgstr ""
-
-#: includes/class-actions.php:144
-msgid ""
-"You are monitored. Traces start with the next page view — add an email and "
-"password under Account whenever you want to sign in on the web."
-msgstr ""
-
-#: includes/class-actions.php:172
-msgid "Enter an email address or a password to change."
-msgstr ""
-
-#: includes/class-actions.php:187
-msgid "Account updated. Check that inbox for a verification link."
-msgstr ""
-
-#: includes/class-actions.php:188
-msgid "Account updated."
-msgstr ""
-
-#: includes/class-actions.php:202
-msgid ""
-"Signed out. Your MetrixWire project and its history are untouched — "
-"connecting again picks them back up."
-msgstr ""
-
-#: includes/class-actions.php:222
-msgid "MetrixWire returned an unexpected sign-in link."
-msgstr ""
-
-#: includes/class-actions.php:257
-msgid "Settings saved."
-msgstr ""
-
-#: includes/class-actions.php:273
-msgid "API key rotated. This site is already using the new one."
-msgstr ""
-
-#: includes/class-actions.php:300
-msgid "Alert rule added."
-msgstr ""
-
-#: includes/class-actions.php:312
-msgid "No alert rule was selected."
-msgstr ""
-
-#: includes/class-actions.php:320
-msgid "Alert rule deleted."
-msgstr ""
-
-#: includes/class-actions.php:324
-msgid "Test alert sent."
-msgstr ""
-
-#: includes/class-actions.php:330
-msgid "Alert rule resumed."
-msgstr ""
-
-#: includes/class-actions.php:331
-msgid "Alert rule paused."
-msgstr ""
-
-#: includes/class-actions.php:334
-msgid "Unknown action."
-msgstr ""
-
-#: includes/class-actions.php:351
-msgid "Refreshed from MetrixWire."
-msgstr ""
-
-#: includes/class-actions.php:385
-msgid "You do not have permission to manage MetrixWire."
-msgstr ""
-
+#. Plugin Name of the plugin
+#: metrixwire-apm.php
 #: includes/class-admin.php:64
 msgid "MetrixWire APM"
 msgstr ""
 
-#: includes/class-admin.php:65 includes/views/dashboard.php:18
+#. Plugin URI of the plugin
+#: metrixwire-apm.php
+msgid "https://metrixwire.com"
+msgstr ""
+
+#. Description of the plugin
+#: metrixwire-apm.php
+msgid "Zero-config APM for WordPress — create your account, trace every request and its database queries, and read the results without leaving wp-admin."
+msgstr ""
+
+#. Author of the plugin
+#: metrixwire-apm.php
+msgid "PlatkaDigital"
+msgstr ""
+
+#. Author URI of the plugin
+#: metrixwire-apm.php
+msgid "https://platkadigital.com"
+msgstr ""
+
+#: includes/class-actions.php:101
+msgid "Enter your MetrixWire API key."
+msgstr ""
+
+#: includes/class-actions.php:120
+msgid "Enter your email and password."
+msgstr ""
+
+#: includes/class-actions.php:130
+msgid "Could not start. Try again."
+msgstr ""
+
+#. translators: %s: the MetrixWire project name this site is now sending to.
+#: includes/class-actions.php:155
+#, php-format
+msgid "Connected to “%s”. Traces start with the next page view."
+msgstr ""
+
+#: includes/class-actions.php:158
+msgid "Monitoring is on. Traces start with the next page view."
+msgstr ""
+
+#: includes/class-actions.php:186
+msgid "Enter an email address or a password to change."
+msgstr ""
+
+#: includes/class-actions.php:201
+msgid "Saved. Check your inbox to verify the email."
+msgstr ""
+
+#: includes/class-actions.php:202
+#: includes/class-actions.php:273
+msgid "Saved."
+msgstr ""
+
+#: includes/class-actions.php:216
+msgid "Signed out. Your project and history are kept."
+msgstr ""
+
+#: includes/class-actions.php:236
+msgid "MetrixWire returned an unexpected sign-in link."
+msgstr ""
+
+#: includes/class-actions.php:289
+msgid "New API key saved."
+msgstr ""
+
+#: includes/class-actions.php:316
+msgid "Alert rule added."
+msgstr ""
+
+#: includes/class-actions.php:328
+msgid "No alert rule was selected."
+msgstr ""
+
+#: includes/class-actions.php:336
+msgid "Alert rule deleted."
+msgstr ""
+
+#: includes/class-actions.php:340
+msgid "Test alert sent."
+msgstr ""
+
+#: includes/class-actions.php:346
+msgid "Alert rule resumed."
+msgstr ""
+
+#: includes/class-actions.php:347
+msgid "Alert rule paused."
+msgstr ""
+
+#: includes/class-actions.php:350
+msgid "Unknown action."
+msgstr ""
+
+#: includes/class-actions.php:367
+msgid "Refreshed from MetrixWire."
+msgstr ""
+
+#: includes/class-actions.php:401
+#: includes/class-notice.php:104
+msgid "You do not have permission to manage MetrixWire."
+msgstr ""
+
+#: includes/class-admin.php:65
+#: includes/views/dashboard.php:18
 msgid "MetrixWire"
 msgstr ""
 
-#: includes/class-admin.php:80 includes/views/setup.php:47
+#: includes/class-admin.php:80
+#: includes/views/setup.php:47
 msgid "Connect MetrixWire"
 msgstr ""
 
-#: includes/class-admin.php:81 includes/class-admin.php:124
+#: includes/class-admin.php:81
+#: includes/class-admin.php:124
+#: includes/views/setup.php:125
 msgid "Connect"
 msgstr ""
 
-#: includes/class-admin.php:90 includes/class-admin.php:123
+#: includes/class-admin.php:90
+#: includes/class-admin.php:123
 msgid "Dashboard"
 msgstr ""
 
@@ -127,11 +149,13 @@ msgstr ""
 msgid "MetrixWire Dashboard"
 msgstr ""
 
-#: includes/class-admin.php:91 includes/views/issues.php:18
+#: includes/class-admin.php:91
+#: includes/views/issues.php:18
 msgid "Issues"
 msgstr ""
 
-#: includes/class-admin.php:92 includes/views/alerts.php:17
+#: includes/class-admin.php:92
+#: includes/views/alerts.php:17
 msgid "Alerts"
 msgstr ""
 
@@ -139,7 +163,9 @@ msgstr ""
 msgid "Alert rules"
 msgstr ""
 
-#: includes/class-admin.php:93 includes/class-admin.php:132
+#: includes/class-admin.php:93
+#: includes/class-admin.php:132
+#: includes/views/dashboard.php:121
 #: includes/views/settings.php:17
 msgid "Settings"
 msgstr ""
@@ -148,12 +174,15 @@ msgstr ""
 msgid "MetrixWire Settings"
 msgstr ""
 
-#: includes/class-admin.php:94 includes/views/settings.php:97
-#: includes/views/settings.php:184
+#: includes/class-admin.php:94
+#: includes/views/account.php:63
+#: includes/views/settings.php:105
+#: includes/views/settings.php:192
 msgid "Account"
 msgstr ""
 
-#: includes/class-admin.php:94 includes/views/account.php:17
+#: includes/class-admin.php:94
+#: includes/views/account.php:17
 msgid "Account & plan"
 msgstr ""
 
@@ -203,19 +232,61 @@ msgstr ""
 msgid "MetrixWire returned an unexpected response (HTTP %d)."
 msgstr ""
 
-#: includes/class-view.php:35 includes/views/dashboard.php:85
+#: includes/class-notice.php:74
+msgid "Monitor this site with MetrixWire"
+msgstr ""
+
+#: includes/class-notice.php:75
+msgid "Find slow pages and database problems. One click, no signup."
+msgstr ""
+
+#: includes/class-notice.php:82
+#: includes/views/setup.php:78
+msgid "Quick start monitoring"
+msgstr ""
+
+#: includes/class-notice.php:83
+msgid "I have an account"
+msgstr ""
+
+#: includes/class-notice.php:84
+msgid "Remind me later"
+msgstr ""
+
+#. translators: 1: link to the terms of service, 2: link to the privacy policy.
+#: includes/class-notice.php:91
+#: includes/views/setup.php:86
+#, php-format
+msgid "Starting accepts the %1$s and %2$s."
+msgstr ""
+
+#: includes/class-notice.php:92
+#: includes/views/setup.php:87
+msgid "Terms"
+msgstr ""
+
+#: includes/class-notice.php:93
+#: includes/views/setup.php:88
+msgid "Privacy Policy"
+msgstr ""
+
+#: includes/class-view.php:35
+#: includes/views/dashboard.php:85
 msgid "Critical"
 msgstr ""
 
-#: includes/class-view.php:36 includes/views/dashboard.php:86
+#: includes/class-view.php:36
+#: includes/views/dashboard.php:86
 msgid "High"
 msgstr ""
 
-#: includes/class-view.php:37 includes/views/dashboard.php:87
+#: includes/class-view.php:37
+#: includes/views/dashboard.php:87
 msgid "Medium"
 msgstr ""
 
-#: includes/class-view.php:38 includes/views/dashboard.php:88
+#: includes/class-view.php:38
+#: includes/views/dashboard.php:88
 msgid "Low"
 msgstr ""
 
@@ -246,155 +317,181 @@ msgid "%1$s %2$s on %3$s"
 msgstr ""
 
 #: includes/views/account.php:19
-msgid "The MetrixWire account this site reports to."
+msgid "The account this site reports to."
 msgstr ""
 
 #: includes/views/account.php:42
-msgid "This account has no email or password yet."
+msgid "Connected with an API key. Manage the account itself on metrixwire.com."
 msgstr ""
 
-#: includes/views/account.php:43
-msgid ""
-"Monitoring works without them. Add both below to be able to sign in on "
-"metrixwire.com directly, and to recover the account if you lose access to "
-"this site."
+#: includes/views/account.php:47
+msgid "No email yet."
 msgstr ""
 
-#: includes/views/account.php:49
-msgid "Email not verified yet."
+#: includes/views/account.php:48
+msgid "Monitoring works as is. Add an email and password to sign in on metrixwire.com."
 msgstr ""
 
-#: includes/views/account.php:50
-msgid ""
-"Everything keeps working — follow the link in the email MetrixWire sent to "
-"confirm the address."
+#: includes/views/account.php:54
+msgid "Email not verified."
 msgstr ""
 
-#: includes/views/account.php:57
+#: includes/views/account.php:55
+msgid "Follow the link in the email we sent."
+msgstr ""
+
+#: includes/views/account.php:64
+msgid "Email, password and alert recipients are not available from this site."
+msgstr ""
+
+#: includes/views/account.php:66
+#: includes/views/partials/header.php:55
+msgid "Open MetrixWire ↗"
+msgstr ""
+
+#: includes/views/account.php:69
 msgid "Profile"
 msgstr ""
 
-#: includes/views/account.php:64 includes/views/setup.php:127
+#: includes/views/account.php:76
+#: includes/views/account.php:208
+#: includes/views/setup.php:144
 msgid "Email address"
 msgstr ""
 
-#: includes/views/account.php:67 includes/views/alerts.php:50
+#: includes/views/account.php:79
+#: includes/views/alerts.php:50
 msgid "you@example.com"
 msgstr ""
 
-#: includes/views/account.php:71
-msgid "Not set yet. Changing it sends a verification link."
+#: includes/views/account.php:83
+msgid "Not set. We’ll send a verification link."
 msgstr ""
 
-#: includes/views/account.php:72
-msgid "Changing it sends a verification link to the new address."
-msgstr ""
-
-#: includes/views/account.php:78 includes/views/setup.php:133
-msgid "Password"
-msgstr ""
-
-#: includes/views/account.php:81
-msgid "Leave empty to keep the current one"
-msgstr ""
-
-#: includes/views/account.php:82
-msgid "At least 8 characters."
-msgstr ""
-
-#: includes/views/account.php:89
-msgid "Save & finish setup"
+#: includes/views/account.php:84
+msgid "A change is verified by email."
 msgstr ""
 
 #: includes/views/account.php:90
-msgid "Save profile"
+#: includes/views/account.php:212
+#: includes/views/setup.php:150
+msgid "Password"
 msgstr ""
 
-#: includes/views/account.php:99
-msgid "Verified"
+#: includes/views/account.php:93
+msgid "Leave empty to keep it"
 msgstr ""
 
+#: includes/views/account.php:94
+msgid "At least 8 characters."
+msgstr ""
+
+#: includes/views/account.php:101
 #: includes/views/account.php:102
-msgid "Yes"
-msgstr ""
-
-#: includes/views/account.php:104
-msgid "No email set"
-msgstr ""
-
-#: includes/views/account.php:106
-msgid "Not yet"
+msgid "Save"
 msgstr ""
 
 #: includes/views/account.php:111
-msgid "Projects"
+msgid "Verified"
+msgstr ""
+
+#: includes/views/account.php:114
+msgid "Yes"
+msgstr ""
+
+#: includes/views/account.php:116
+msgid "No email set"
 msgstr ""
 
 #: includes/views/account.php:118
-msgid ""
-"Anyone who can administer this WordPress site can open this MetrixWire "
-"account with the button above."
+msgid "Not yet"
 msgstr ""
 
-#: includes/views/account.php:124 includes/views/dashboard.php:126
+#: includes/views/account.php:123
+msgid "Projects"
+msgstr ""
+
+#: includes/views/account.php:130
+msgid "Anyone who administers this site can open this account."
+msgstr ""
+
+#: includes/views/account.php:137
+#: includes/views/dashboard.php:126
 msgid "Plan"
 msgstr ""
 
-#: includes/views/account.php:129
+#: includes/views/account.php:142
 msgid "Free"
 msgstr ""
 
 #. translators: 1: currency code, 2: monthly price.
-#: includes/views/account.php:133
+#: includes/views/account.php:146
 #, php-format
 msgid "%1$s %2$s / month"
 msgstr ""
 
 #. translators: 1: traces used this month, 2: monthly trace allowance.
-#: includes/views/account.php:148 includes/views/dashboard.php:137
+#: includes/views/account.php:161
+#: includes/views/dashboard.php:137
 #, php-format
 msgid "%1$s of %2$s traces this month"
 msgstr ""
 
 #. translators: %s: number of traces recorded this month.
-#: includes/views/account.php:160
+#: includes/views/account.php:173
 #, php-format
-msgid "%s traces this month — no limit on this plan."
+msgid "%s traces this month. No limit."
 msgstr ""
 
-#: includes/views/account.php:177
-msgid "Manage plan & billing ↗"
-msgstr ""
-
-#: includes/views/account.php:181
-msgid ""
-"Payment is handled by MetrixWire’s checkout — the button signs you in and "
-"takes you straight there."
-msgstr ""
-
-#: includes/views/account.php:187
-msgid "Sign out"
-msgstr ""
-
-#: includes/views/account.php:189
-msgid ""
-"Stops tracing and removes this site’s credentials, so you can connect it to "
-"a different MetrixWire account. Your project and its history are kept — "
-"signing back in picks them up again."
-msgstr ""
-
-#: includes/views/account.php:193
-msgid ""
-"This account has no email or password yet. After signing out, the only way "
-"back into it is “Start monitoring” on this same site — set both above first "
-"if you might need it from anywhere else."
-msgstr ""
-
-#: includes/views/account.php:197
-msgid "Sign this site out of MetrixWire?"
+#: includes/views/account.php:191
+msgid "Plan & billing ↗"
 msgstr ""
 
 #: includes/views/account.php:200
+msgid "Move to an existing account"
+msgstr ""
+
+#: includes/views/account.php:201
+msgid "Running several sites? Keep them all in one account."
+msgstr ""
+
+#: includes/views/account.php:214
+msgid "This site’s data moves with it."
+msgstr ""
+
+#: includes/views/account.php:216
+msgid "Move with password"
+msgstr ""
+
+#: includes/views/account.php:224
+msgid "Or an API key"
+msgstr ""
+
+#: includes/views/account.php:226
+msgid "Reports to that project instead. What was collected so far is discarded."
+msgstr ""
+
+#: includes/views/account.php:228
+msgid "Use API key"
+msgstr ""
+
+#: includes/views/account.php:234
+msgid "Sign out"
+msgstr ""
+
+#: includes/views/account.php:236
+msgid "Stops tracing and removes this site’s credentials. Your project and history are kept."
+msgstr ""
+
+#: includes/views/account.php:240
+msgid "No email is set. Set one first, or you can only get back in from this site."
+msgstr ""
+
+#: includes/views/account.php:244
+msgid "Sign this site out of MetrixWire?"
+msgstr ""
+
+#: includes/views/account.php:247
 msgid "Sign out this site"
 msgstr ""
 
@@ -418,7 +515,8 @@ msgstr ""
 msgid "Webhook"
 msgstr ""
 
-#: includes/views/alerts.php:47 includes/views/alerts.php:84
+#: includes/views/alerts.php:47
+#: includes/views/alerts.php:84
 msgid "Destination"
 msgstr ""
 
@@ -459,7 +557,7 @@ msgid "Rules covering this site"
 msgstr ""
 
 #: includes/views/alerts.php:79
-msgid "No alert rules yet — this site is monitored, but nobody is being told."
+msgid "No alert rules yet. Add one to get notified."
 msgstr ""
 
 #: includes/views/alerts.php:85
@@ -507,9 +605,7 @@ msgid "No traces received yet."
 msgstr ""
 
 #: includes/views/dashboard.php:47
-msgid ""
-"Open any page on this site — the first trace is sent after that request "
-"finishes, and issues appear here once enough traffic has been analysed."
+msgid "Visit any page on this site. The first trace is sent right after, and issues appear once there is enough traffic."
 msgstr ""
 
 #: includes/views/dashboard.php:55
@@ -548,7 +644,8 @@ msgstr ""
 msgid "Last trace"
 msgstr ""
 
-#: includes/views/dashboard.php:105 includes/views/settings.php:52
+#: includes/views/dashboard.php:105
+#: includes/views/settings.php:52
 msgid "Collection"
 msgstr ""
 
@@ -565,15 +662,13 @@ msgid "Query spans"
 msgstr ""
 
 #: includes/views/dashboard.php:118
-msgid "Enabled"
+#: includes/views/settings.php:170
+msgid "On"
 msgstr ""
 
 #: includes/views/dashboard.php:120
-msgid "Disabled"
-msgstr ""
-
-#: includes/views/dashboard.php:121
-msgid "how to turn on"
+#: includes/views/settings.php:182
+msgid "Off"
 msgstr ""
 
 #: includes/views/dashboard.php:150
@@ -584,11 +679,13 @@ msgstr ""
 msgid "Nothing detected in the last 7 days."
 msgstr ""
 
-#: includes/views/dashboard.php:157 includes/views/issues.php:101
+#: includes/views/dashboard.php:157
+#: includes/views/issues.php:101
 msgid "Issue"
 msgstr ""
 
-#: includes/views/dashboard.php:158 includes/views/issues.php:45
+#: includes/views/dashboard.php:158
+#: includes/views/issues.php:45
 #: includes/views/issues.php:103
 msgid "Severity"
 msgstr ""
@@ -629,7 +726,8 @@ msgstr ""
 msgid "Detector"
 msgstr ""
 
-#: includes/views/issue-detail.php:60 includes/views/issues.php:104
+#: includes/views/issue-detail.php:60
+#: includes/views/issues.php:104
 msgid "Occurrences"
 msgstr ""
 
@@ -637,7 +735,8 @@ msgstr ""
 msgid "First seen"
 msgstr ""
 
-#: includes/views/issue-detail.php:68 includes/views/issues.php:105
+#: includes/views/issue-detail.php:68
+#: includes/views/issues.php:105
 msgid "Last seen"
 msgstr ""
 
@@ -660,9 +759,7 @@ msgid "%s ms"
 msgstr ""
 
 #: includes/views/issue-detail.php:105
-msgid ""
-"This trace has no spans. Enable SAVEQUERIES to capture each database query "
-"as its own span."
+msgid "No database queries were captured for this trace."
 msgstr ""
 
 #: includes/views/issues.php:20
@@ -730,8 +827,7 @@ msgid "No issues match these filters."
 msgstr ""
 
 #: includes/views/issues.php:95
-msgid ""
-"A quiet site is a good sign — widen the time range if you expected results."
+msgid "Nothing here. Try a wider time range."
 msgstr ""
 
 #: includes/views/issues.php:102
@@ -758,20 +854,14 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: includes/views/partials/header.php:55
-msgid "Open MetrixWire ↗"
-msgstr ""
-
 #: includes/views/settings.php:19
-msgid "Everything about this site’s monitoring, editable here."
+msgid "How this site is monitored."
 msgstr ""
 
 #. translators: 1: METRIXWIRE_* constant prefix, 2: wp-config.php file name.
 #: includes/views/settings.php:39
 #, php-format
-msgid ""
-"One or more %1$s constants are defined in %2$s. Those values win, and the "
-"fields they cover are shown read-only below."
+msgid "%1$s constants in %2$s take priority and are read-only below."
 msgstr ""
 
 #: includes/views/settings.php:55
@@ -787,198 +877,180 @@ msgid "Send traces from this site"
 msgstr ""
 
 #. translators: %s: name of the PHP constant defined in wp-config.php.
-#: includes/views/settings.php:70 includes/views/settings.php:109
-#: includes/views/settings.php:126
+#: includes/views/settings.php:70
+#: includes/views/settings.php:117
+#: includes/views/settings.php:134
 #, php-format
 msgid "Set by %s in wp-config.php."
 msgstr ""
 
 #: includes/views/settings.php:81
-msgid "Accept traces in MetrixWire"
+msgid "Capture database queries"
 msgstr ""
 
 #: includes/views/settings.php:83
-msgid ""
-"Turning this off makes MetrixWire reject this project’s traces, wherever "
-"they come from."
+msgid "Applies from the next page load."
 msgstr ""
 
-#: includes/views/settings.php:87
+#: includes/views/settings.php:89
+msgid "Accept traces in MetrixWire"
+msgstr ""
+
+#: includes/views/settings.php:91
+msgid "Off: MetrixWire rejects this project’s traces from anywhere."
+msgstr ""
+
+#: includes/views/settings.php:95
 msgid "Save changes"
 msgstr ""
 
-#: includes/views/settings.php:92
+#: includes/views/settings.php:100
 msgid "Credentials"
 msgstr ""
 
-#: includes/views/settings.php:101
+#: includes/views/settings.php:109
 msgid "Endpoint"
 msgstr ""
 
-#: includes/views/settings.php:118
+#: includes/views/settings.php:126
+#: includes/views/setup.php:119
 msgid "API key"
 msgstr ""
 
-#: includes/views/settings.php:139
+#: includes/views/settings.php:147
 msgid "Test connection"
 msgstr ""
 
-#: includes/views/settings.php:148
+#: includes/views/settings.php:156
 msgid "Rotate API key"
 msgstr ""
 
-#: includes/views/settings.php:149
-msgid "Issues a new key and stores it here in one step."
+#: includes/views/settings.php:157
+msgid "Issues a new key and saves it here."
 msgstr ""
 
-#: includes/views/settings.php:155
-msgid "Database query capture"
+#: includes/views/settings.php:164
+msgid "Database queries"
+msgstr ""
+
+#: includes/views/settings.php:166
+msgid "Each query is sent as its own span, with its SQL text and duration. WordPress logs them in memory while on."
+msgstr ""
+
+#: includes/views/settings.php:172
+msgid "Blocked"
 msgstr ""
 
 #. translators: 1: SAVEQUERIES constant, 2: wp-config.php file name.
-#: includes/views/settings.php:160
+#: includes/views/settings.php:176
 #, php-format
-msgid ""
-"Per-query spans require WordPress’s %1$s constant, which can only be set in "
-"%2$s — WordPress reads it before plugins load:"
-msgstr ""
-
-#: includes/views/settings.php:168
-msgid "Current status:"
-msgstr ""
-
-#: includes/views/settings.php:170
-msgid "enabled"
-msgstr ""
-
-#: includes/views/settings.php:171
-msgid "queries are being captured."
-msgstr ""
-
-#: includes/views/settings.php:173
-msgid "disabled"
-msgstr ""
-
-#: includes/views/settings.php:174
-msgid "traces are still sent, without per-query spans."
+msgid "%1$s is set to false in %2$s or by another plugin."
 msgstr ""
 
 #. translators: %s: link to the plugin's Account screen.
-#: includes/views/settings.php:183
+#: includes/views/settings.php:191
 #, php-format
-msgid "Signing this site out of MetrixWire lives on the %s screen."
+msgid "To sign this site out, go to %s."
 msgstr ""
 
 #: includes/views/setup.php:49
-msgid ""
-"One click and this site is monitored. Nothing to fill in, nothing to copy."
+msgid "One click. Nothing to fill in."
 msgstr ""
 
 #: includes/views/setup.php:57
-msgid "This site was signed out of MetrixWire."
+msgid "This site was signed out."
 msgstr ""
 
 #: includes/views/setup.php:58
-msgid ""
-"Its credential is no longer valid — usually because the site was connected "
-"again from somewhere else. Sign in to pick the same project back up. Tracing "
-"is unaffected."
+msgid "Sign in again to reopen its project. Tracing is unaffected."
 msgstr ""
 
 #: includes/views/setup.php:67
-msgid "Start monitoring this site"
+msgid "Monitor this site"
 msgstr ""
 
-#: includes/views/setup.php:69
-msgid ""
-"A MetrixWire workspace is created for this site automatically — no email "
-"address or password needed to get going. You can add those later from the "
-"Account screen, whenever you want to sign in on the web."
+#: includes/views/setup.php:68
+msgid "No email or password needed. Add them later if you want."
 msgstr ""
 
-#: includes/views/setup.php:80
-msgid "Start monitoring"
+#: includes/views/setup.php:101
+msgid "Already have an account?"
 msgstr ""
 
-#. translators: 1: link to the terms of service, 2: link to the privacy policy.
-#: includes/views/setup.php:88
-#, php-format
-msgid ""
-"By starting, you agree to the %1$s and %2$s, and to this site sending "
-"MetrixWire the performance data described on the right."
-msgstr ""
-
-#: includes/views/setup.php:89
-msgid "Terms of Service"
-msgstr ""
-
-#: includes/views/setup.php:90
-msgid "Privacy Policy"
+#: includes/views/setup.php:102
+msgid "Connect this site to it instead, so all your sites share one dashboard."
 msgstr ""
 
 #: includes/views/setup.php:104
-msgid "Already have a MetrixWire account?"
+#: includes/views/setup.php:135
+#: includes/views/setup.php:157
+msgid "Sign in"
 msgstr ""
 
-#: includes/views/setup.php:106
-msgid ""
-"Connect this site to it instead, so it shares that account’s plan and "
-"dashboard. “Start monitoring” above gives this site an account of its own."
+#: includes/views/setup.php:105
+#: includes/views/setup.php:110
+msgid "Use an API key"
 msgstr ""
 
-#: includes/views/setup.php:110 includes/views/setup.php:140
-msgid "Sign in & connect"
+#: includes/views/setup.php:111
+msgid "Paste the key of a project in your account. This site then reports to that project."
 msgstr ""
 
-#: includes/views/setup.php:116
-msgid "Sign in to MetrixWire"
+#: includes/views/setup.php:121
+msgid "Account settings stay on metrixwire.com. To manage them here, sign in instead."
 msgstr ""
 
-#: includes/views/setup.php:118
-msgid ""
-"Connects this site to an account you already have. If this site was "
-"connected before, it picks up the same project and its history."
+#: includes/views/setup.php:130
+#: includes/views/setup.php:162
+msgid "← Back"
 msgstr ""
 
 #: includes/views/setup.php:136
-msgid "Checked against MetrixWire and never stored on this site."
+msgid "Connects this site to your account. A site connected before gets its project back."
 msgstr ""
 
-#: includes/views/setup.php:146
-msgid "← Back to one-click setup"
+#: includes/views/setup.php:153
+msgid "Never stored on this site."
 msgstr ""
 
-#: includes/views/setup.php:155
+#: includes/views/setup.php:170
 msgid "What happens"
 msgstr ""
 
-#: includes/views/setup.php:157
-msgid ""
-"A workspace and a project are created for this site, with their own API key."
+#: includes/views/setup.php:172
+msgid "A project and API key are created for this site."
 msgstr ""
 
-#: includes/views/setup.php:158
-msgid "Every request is traced from the next page view — no code changes."
+#: includes/views/setup.php:173
+msgid "Requests and database queries are traced from the next page view."
 msgstr ""
 
-#: includes/views/setup.php:159
-msgid "Detected issues appear right here in wp-admin, minutes later."
+#: includes/views/setup.php:174
+msgid "Issues appear here in wp-admin."
 msgstr ""
 
-#: includes/views/setup.php:160
-msgid "Add an email and password whenever you like, under Account."
-msgstr ""
-
-#: includes/views/setup.php:165
+#: includes/views/setup.php:179
 msgid "What gets sent"
 msgstr ""
 
 #. translators: %s: the MetrixWire endpoint this site will send to.
-#: includes/views/setup.php:170
+#: includes/views/setup.php:184
 #, php-format
-msgid ""
-"This site sends the HTTP method, path, response status and duration of each "
-"request to %s — plus the SQL text and duration of each database query when "
-"SAVEQUERIES is enabled. Connecting also sends this site's URL and title, and "
-"its WordPress and plugin versions."
+msgid "To %s: each request’s method, path, status and duration, plus the SQL text and duration of database queries. Also this site’s URL, title, and WordPress and plugin versions."
+msgstr ""
+
+#: assets/admin.js:30
+msgid "Testing…"
+msgstr ""
+
+#: assets/admin.js:43
+msgid "Connected."
+msgstr ""
+
+#: assets/admin.js:44
+msgid "Failed."
+msgstr ""
+
+#: assets/admin.js:55
+msgid "Request failed — check the browser console."
 msgstr ""

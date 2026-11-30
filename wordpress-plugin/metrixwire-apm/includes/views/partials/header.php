@@ -51,7 +51,7 @@ $metrixwire_apm_notice = Actions::take_notice();
 				<a class="button button-secondary" href="<?php echo esc_url( Actions::action_url( 'metrixwire_apm_refresh', array( 'screen' => $metrixwire_apm_screen ) ) ); ?>">
 					<?php esc_html_e( 'Refresh', 'metrixwire-apm' ); ?>
 				</a>
-				<a class="button button-primary" href="<?php echo esc_url( Actions::action_url( 'metrixwire_apm_sso', array( 'destination' => $metrixwire_apm_screen ) ) ); ?>">
+				<a class="button button-primary" href="<?php echo esc_url( $connection->is_restricted() ? $connection->endpoint() . '/dash' : Actions::action_url( 'metrixwire_apm_sso', array( 'destination' => $metrixwire_apm_screen ) ) ); ?>"<?php echo $connection->is_restricted() ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
 					<?php esc_html_e( 'Open MetrixWire ↗', 'metrixwire-apm' ); ?>
 				</a>
 			</div>

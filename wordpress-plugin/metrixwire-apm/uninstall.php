@@ -26,6 +26,8 @@ function metrixwire_apm_delete_options(): void {
 		delete_option( $option );
 	}
 
+	delete_metadata( 'user', 0, 'metrixwire_apm_snoozed_until', '', true );
+
 	// Cached API responses live in transients keyed off an index transient.
 	\MetrixWire\APM\Client::flush_cache();
 }

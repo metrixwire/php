@@ -79,7 +79,11 @@ final class Actions {
 	public function handle_connect(): void {
 		$this->authorize();
 
-		$mode = 'signin' === $this->post_string( 'mode' ) ? 'signin' : 'create';
+		// Moving a connected site to another account posts from Account, so a
+		// failure goes back there rather than to a setup screen it can't show.
+		$home   = $this->connection->is_connected() ? 'account' : 'dashboard';
+		$posted = $this->post_string( 'mode' );
+		$mode   = in_array( $posted, array( 'signin', 'key' ), true ) ? $posted : 'create';
 
 		$body = array(
 			'siteUrl'         => home_url(),
@@ -89,7 +93,17 @@ final class Actions {
 			'siteSecret'      => $this->connection->site_secret(),
 		);
 
-		if ( 'signin' === $mode ) {
+		if ( 'key' === $mode ) {
+			$retry   = Admin::url( $home, array( 'mode' => 'key' ) );
+			$api_key = $this->post_string( 'api_key' );
+
+			if ( '' === $api_key ) {
+				$this->fail( __( 'Enter your MetrixWire API key.', 'metrixwire-apm' ), $retry );
+			}
+
+			$body['apiKey'] = $api_key;
+			$result         = $this->client->connect( '/link-key', $body );
+		} elseif ( 'signin' === $mode ) {
 			$email = sanitize_email( $this->post_string( 'email' ) );
 			// Not sanitized beyond unslashing on purpose: a password is verified
 			// remotely, never stored or echoed, and stripping characters from it
@@ -100,10 +114,10 @@ final class Actions {
 			// Failures come back to the sign-in panel with the address still in
 			// place — retyping it to read an error message is the fastest way to
 			// make someone give up on setup.
-			$retry = Admin::url( 'dashboard', array( 'mode' => 'signin', 'email' => $email ) );
+			$retry = Admin::url( $home, array( 'mode' => 'signin', 'email' => $email ) );
 
 			if ( ! is_email( $email ) || '' === $password ) {
-				$this->fail( __( 'Enter the email and password of your MetrixWire account.', 'metrixwire-apm' ), $retry );
+				$this->fail( __( 'Enter your email and password.', 'metrixwire-apm' ), $retry );
 			}
 
 			$body['email']    = $email;
@@ -113,7 +127,7 @@ final class Actions {
 			// Posted by the one button on the setup screen; the screen states what
 			// is sent and links the terms directly above it.
 			if ( '1' !== $this->post_string( 'consent' ) ) {
-				$this->fail( __( 'Setup could not be confirmed. Try again from the MetrixWire screen.', 'metrixwire-apm' ) );
+				$this->fail( __( 'Could not start. Try again.', 'metrixwire-apm' ) );
 			}
 
 			$retry           = Admin::url( 'dashboard' );
@@ -138,10 +152,10 @@ final class Actions {
 			empty( $result['isProvisional'] )
 				? sprintf(
 					/* translators: %s: the MetrixWire project name this site is now sending to. */
-					__( 'Connected. This site now reports to the “%s” project — traces start with the next page view.', 'metrixwire-apm' ),
+					__( 'Connected to “%s”. Traces start with the next page view.', 'metrixwire-apm' ),
 					(string) ( $result['projectName'] ?? '' )
 				)
-				: __( 'You are monitored. Traces start with the next page view — add an email and password under Account whenever you want to sign in on the web.', 'metrixwire-apm' )
+				: __( 'Monitoring is on. Traces start with the next page view.', 'metrixwire-apm' )
 		);
 		$this->back( Admin::url( 'dashboard' ) );
 	}
@@ -184,8 +198,8 @@ final class Actions {
 		$this->notice(
 			'success',
 			! empty( $result['verificationSent'] )
-				? __( 'Account updated. Check that inbox for a verification link.', 'metrixwire-apm' )
-				: __( 'Account updated.', 'metrixwire-apm' )
+				? __( 'Saved. Check your inbox to verify the email.', 'metrixwire-apm' )
+				: __( 'Saved.', 'metrixwire-apm' )
 		);
 		$this->back( Admin::url( 'account' ) );
 	}
@@ -199,7 +213,7 @@ final class Actions {
 		$this->client->write( 'POST', '/disconnect' );
 		$this->connection->forget();
 
-		$this->notice( 'success', __( 'Signed out. Your MetrixWire project and its history are untouched — connecting again picks them back up.', 'metrixwire-apm' ) );
+		$this->notice( 'success', __( 'Signed out. Your project and history are kept.', 'metrixwire-apm' ) );
 		$this->back( Admin::url( 'dashboard' ) );
 	}
 
@@ -241,6 +255,8 @@ final class Actions {
 			update_option( Connection::OPT_ENABLED, $enabled );
 		}
 
+		update_option( Connection::OPT_CAPTURE, '1' === $this->post_string( 'capture_queries' ) );
+
 		$result = $this->client->write(
 			'PATCH',
 			'/settings',
@@ -254,7 +270,7 @@ final class Actions {
 			$this->fail( $result->get_error_message() );
 		}
 
-		$this->notice( 'success', __( 'Settings saved.', 'metrixwire-apm' ) );
+		$this->notice( 'success', __( 'Saved.', 'metrixwire-apm' ) );
 		$this->back( Admin::url( 'settings' ) );
 	}
 
@@ -270,7 +286,7 @@ final class Actions {
 
 		$this->connection->store_api_key( (string) ( $result['apiKey'] ?? '' ) );
 
-		$this->notice( 'success', __( 'API key rotated. This site is already using the new one.', 'metrixwire-apm' ) );
+		$this->notice( 'success', __( 'New API key saved.', 'metrixwire-apm' ) );
 		$this->back( Admin::url( 'settings' ) );
 	}
 

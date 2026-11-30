@@ -3,7 +3,7 @@
  * Plugin Name:       MetrixWire APM
  * Plugin URI:        https://metrixwire.com
  * Description:       Zero-config APM for WordPress — create your account, trace every request and its database queries, and read the results without leaving wp-admin.
- * Version:           1.3.1
+ * Version:           1.4.0
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Author:            PlatkaDigital
@@ -22,7 +22,7 @@ namespace MetrixWire\APM;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.3.1';
+const VERSION = '1.4.0';
 
 define( __NAMESPACE__ . '\PLUGIN_FILE', __FILE__ );
 define( __NAMESPACE__ . '\PLUGIN_DIR', __DIR__ );
@@ -39,6 +39,11 @@ require_once __DIR__ . '/includes/class-admin.php';
 require_once __DIR__ . '/includes/class-actions.php';
 require_once __DIR__ . '/includes/class-ajax.php';
 require_once __DIR__ . '/includes/class-tracer.php';
+require_once __DIR__ . '/includes/class-notice.php';
+
+// As early as this file loads: SAVEQUERIES only logs the queries that run after
+// it is defined, and options are already readable here.
+Tracer::enable_query_capture( new Connection() );
 
 /**
  * Boots the plugin.
@@ -55,6 +60,7 @@ add_action(
 		( new Actions( $connection ) )->register();
 		( new Ajax( $connection ) )->register();
 		( new Tracer( $connection ) )->register();
+		( new Notice( $connection ) )->register();
 	},
 	1
 );

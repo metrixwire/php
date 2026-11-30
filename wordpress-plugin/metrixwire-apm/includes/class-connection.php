@@ -30,6 +30,8 @@ final class Connection {
 	public const OPT_PROJECT_ID = 'metrixwire_apm_project_id';
 	public const OPT_EMAIL      = 'metrixwire_apm_account_email';
 	public const OPT_SECRET     = 'metrixwire_apm_site_secret';
+	public const OPT_CAPTURE    = 'metrixwire_apm_capture_queries';
+	public const OPT_RESTRICTED = 'metrixwire_apm_restricted';
 
 	/**
 	 * The hosted service. Sites connect here unless they point the plugin at
@@ -76,6 +78,8 @@ final class Connection {
 			self::OPT_PROJECT_ID,
 			self::OPT_EMAIL,
 			self::OPT_SECRET,
+			self::OPT_CAPTURE,
+			self::OPT_RESTRICTED,
 		);
 	}
 
@@ -101,6 +105,7 @@ final class Connection {
 		add_option( self::OPT_SITE_TOKEN, '' );
 		add_option( self::OPT_PROJECT_ID, '' );
 		add_option( self::OPT_EMAIL, '' );
+		add_option( self::OPT_CAPTURE, true );
 	}
 
 	/**
@@ -139,6 +144,20 @@ final class Connection {
 		return (bool) get_option( self::OPT_ENABLED, true );
 	}
 
+	/** Whether per-query spans are wanted. On unless the administrator turned it off. */
+	public function capture_queries(): bool {
+		return (bool) get_option( self::OPT_CAPTURE, true );
+	}
+
+	/**
+	 * True when this site joined with an API key only. MetrixWire then keeps it
+	 * away from the account behind the project: no account edits, no alert
+	 * recipients, no one-click dashboard sign-in.
+	 */
+	public function is_restricted(): bool {
+		return (bool) get_option( self::OPT_RESTRICTED, false );
+	}
+
 	/** The read credential for this site's own data. Never settable by constant. */
 	public function site_token(): string {
 		return (string) get_option( self::OPT_SITE_TOKEN, '' );
@@ -152,7 +171,7 @@ final class Connection {
 	 * This installation's secret, generated on first use.
 	 *
 	 * MetrixWire keeps only its hash, next to the project this site created.
-	 * Signing out never clears it, so "Start monitoring" on the same site finds
+	 * Signing out never clears it, so "Quick start monitoring" on the same site finds
 	 * that project and its account again instead of creating a second one.
 	 * Uninstalling removes it like every other option.
 	 */
@@ -206,6 +225,7 @@ final class Connection {
 		update_option( self::OPT_PROJECT_ID, (string) ( $payload['projectId'] ?? '' ) );
 		update_option( self::OPT_EMAIL, (string) ( $payload['email'] ?? '' ) );
 		update_option( self::OPT_ENABLED, true );
+		update_option( self::OPT_RESTRICTED, ! empty( $payload['restricted'] ) );
 
 		$this->flush_cache();
 	}
@@ -236,6 +256,7 @@ final class Connection {
 		update_option( self::OPT_PROJECT_ID, '' );
 		update_option( self::OPT_EMAIL, '' );
 		update_option( self::OPT_API_KEY, '' );
+		update_option( self::OPT_RESTRICTED, false );
 
 		$this->flush_cache();
 	}

@@ -44,7 +44,7 @@ $metrixwire_apm_quota      = isset( $metrixwire_apm_plan['maxTracesPerMonth'] ) 
 		<div class="notice notice-info">
 			<p>
 				<strong><?php esc_html_e( 'No traces received yet.', 'metrixwire-apm' ); ?></strong>
-				<?php esc_html_e( 'Open any page on this site — the first trace is sent after that request finishes, and issues appear here once enough traffic has been analysed.', 'metrixwire-apm' ); ?>
+				<?php esc_html_e( 'Visit any page on this site. The first trace is sent right after, and issues appear once there is enough traffic.', 'metrixwire-apm' ); ?>
 			</p>
 		</div>
 	<?php endif; ?>
@@ -114,11 +114,11 @@ $metrixwire_apm_quota      = isset( $metrixwire_apm_plan['maxTracesPerMonth'] ) 
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Query spans', 'metrixwire-apm' ); ?></th>
 						<td>
-							<?php if ( defined( 'SAVEQUERIES' ) && SAVEQUERIES ) : ?>
-								<span class="mw-ok"><?php esc_html_e( 'Enabled', 'metrixwire-apm' ); ?></span>
+							<?php if ( 'on' === Tracer::capture_state( $connection ) ) : ?>
+								<span class="mw-ok"><?php esc_html_e( 'On', 'metrixwire-apm' ); ?></span>
 							<?php else : ?>
-								<span class="mw-warn"><?php esc_html_e( 'Disabled', 'metrixwire-apm' ); ?></span>
-								— <a href="<?php echo esc_url( Admin::url( 'settings' ) ); ?>"><?php esc_html_e( 'how to turn on', 'metrixwire-apm' ); ?></a>
+								<span class="mw-warn"><?php esc_html_e( 'Off', 'metrixwire-apm' ); ?></span>
+								— <a href="<?php echo esc_url( Admin::url( 'settings' ) ); ?>"><?php esc_html_e( 'Settings', 'metrixwire-apm' ); ?></a>
 							<?php endif; ?>
 						</td>
 					</tr>

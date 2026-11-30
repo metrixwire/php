@@ -616,3 +616,50 @@
 .metrixwire-apm-status--error {
 	color: var(--mw-high);
 }
+
+/* Set-up banner, shown across wp-admin until the site is monitored. */
+.mw-banner {
+	display: flex;
+	align-items: center;
+	margin: 20px 20px 0 2px;
+	padding: 0;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #4f46e5;
+	border-radius: 4px;
+}
+
+.mw-banner__body {
+	padding: 14px 18px;
+}
+
+.mw-banner__body p {
+	margin: 0 0 6px;
+}
+
+.mw-banner__title {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.mw-banner__form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 10px 0 6px;
+}
+
+.mw-banner__later {
+	margin-left: 6px;
+	color: #646970;
+}
+
+.mw-banner .description {
+	margin: 0;
+}
+
+.metrixwire-apm .mw-card .mw-form + .mw-form {
+	margin-top: 22px;
+	padding-top: 18px;
+	border-top: 1px solid #f0f0f1;
+}
