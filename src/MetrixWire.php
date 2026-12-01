@@ -25,6 +25,9 @@ final class MetrixWire
 
     private bool $sent = false;
 
+    /** @var array<string, mixed>|null First exception the app logged during this trace (see noteLoggedException). */
+    private ?array $logged = null;
+
     public static function instance(): self
     {
         if (self::$instance === null) {
@@ -61,6 +64,7 @@ final class MetrixWire
         $now = microtime(true);
         $i->trace = new Trace($route, $method, self::iso($now), $now);
         $i->sent = false;
+        $i->logged = null;
     }
 
     /**
@@ -128,35 +132,73 @@ final class MetrixWire
             return;
         }
         $meta = $i->trace->meta ?? [];
-        $meta['exception'] = [
-            'type' => (new \ReflectionClass($e))->getShortName(),
-            'message' => $e->getMessage(),
-            // Top lines only — enough for fingerprinting & fix guidance.
-            'stack' => implode("\n", array_slice(explode("\n", $e->getTraceAsString()), 0, 8)),
-        ];
+        $meta['exception'] = self::exceptionMeta($e);
         $i->trace->meta = $meta;
         $i->trace->status = 'error';
     }
 
-    /** Close the trace, compute its duration, set status, record peak memory. */
-    public static function endTrace(int $statusCode = 200): void
+    /**
+     * Remember an exception the framework caught and logged (Laravel's handler
+     * reports through the logger, then renders a 500). It is attached as the
+     * trace's exception — marked `handled` — only if the request ends with a
+     * 5xx and nothing was captured directly. Only the first one counts.
+     */
+    public static function noteLoggedException(\Throwable $e): void
+    {
+        $i = self::instance();
+        if (! $i->enabled || $i->trace === null || $i->logged !== null) {
+            return;
+        }
+        $i->logged = self::exceptionMeta($e) + ['handled' => true];
+    }
+
+    /**
+     * Close the trace, compute its duration, set status, record the status
+     * code and peak memory. Without a status code the current response code is
+     * used (none on the CLI).
+     */
+    public static function endTrace(?int $statusCode = null): void
     {
         $i = self::instance();
         if (! $i->enabled || $i->trace === null) {
             return;
         }
+        if ($statusCode === null) {
+            $code = PHP_SAPI !== 'cli' && function_exists('http_response_code') ? http_response_code() : false;
+            $statusCode = is_int($code) ? $code : 0;
+        }
         $i->trace->durationMs = (int) round((microtime(true) - $i->trace->startMicro) * 1000);
+        $meta = $i->trace->meta ?? [];
+        if ($statusCode > 0) {
+            $meta['statusCode'] = $statusCode;
+        }
         // captureException() may already have flagged this as an error — keep it.
         if ($statusCode >= 500) {
             $i->trace->status = 'error';
+            if (! isset($meta['exception']) && $i->logged !== null) {
+                $meta['exception'] = $i->logged;
+            }
         }
         // Peak memory this request touched (PHP is process-per-request, so peak ≈ request cost).
         $memoryMb = (int) round(memory_get_peak_usage(true) / (1024 * 1024));
         if ($memoryMb > 0) {
-            $meta = $i->trace->meta ?? [];
             $meta['memoryMb'] = $memoryMb;
-            $i->trace->meta = $meta;
         }
+        $i->trace->meta = $meta;
+    }
+
+    /** @return array{type: string, message: string, stack: string} */
+    private static function exceptionMeta(\Throwable $e): array
+    {
+        // Where it was thrown, then the top frames — enough for fingerprinting
+        // and fix guidance. getTraceAsString() alone omits the throw site.
+        $frames = array_slice(explode("\n", $e->getTraceAsString()), 0, 7);
+
+        return [
+            'type' => (new \ReflectionClass($e))->getShortName(),
+            'message' => $e->getMessage(),
+            'stack' => implode("\n", array_merge(['at '.$e->getFile().':'.$e->getLine()], $frames)),
+        ];
     }
 
     /**

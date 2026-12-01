@@ -109,7 +109,7 @@ register_shutdown_function(static function (): void {
         MetrixWire::captureException(new \ErrorException($err['message'], 0, $err['type'], $err['file'], $err['line']));
         MetrixWire::endTrace(500);
     } else {
-        MetrixWire::endTrace(function_exists('http_response_code') ? (http_response_code() ?: 200) : 200);
+        MetrixWire::endTrace();
     }
     MetrixWire::flush();
 });

@@ -8,6 +8,7 @@ use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Events\TransactionBeginning;
 use Illuminate\Database\Events\TransactionCommitted;
 use Illuminate\Database\Events\TransactionRolledBack;
+use Illuminate\Log\Events\MessageLogged;
 use Illuminate\Queue\Events\JobExceptionOccurred;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Queue\Events\JobProcessed;
@@ -22,6 +23,7 @@ use MetrixWire\MetrixWire;
  *  - SDK config from METRIXWIRE_KEY / METRIXWIRE_ENDPOINT env vars
  *  - DB::listen → a db_query span per executed query
  *  - DB transaction events → a transaction span (long_transaction detector)
+ *  - exceptions Laravel's handler reports (logged, then rendered as a 500)
  *  - the request middleware (opens/closes the trace, sends on terminate)
  *
  * Cache monitoring: Laravel's cache events don't carry timing, so cache spans
@@ -64,6 +66,16 @@ final class MetrixWireServiceProvider extends ServiceProvider
         };
         Event::listen(TransactionCommitted::class, $closeTx);
         Event::listen(TransactionRolledBack::class, $closeTx);
+
+        // Laravel's exception handler catches what a route throws, reports it
+        // through the logger with context['exception'] and renders a 500 — the
+        // middleware never sees a throw. Keep it for the trace's 5xx.
+        Event::listen(MessageLogged::class, function ($event): void {
+            $e = $event->context['exception'] ?? null;
+            if ($e instanceof \Throwable) {
+                MetrixWire::noteLoggedException($e);
+            }
+        });
 
         // Queue jobs: trace each processed job as its own trace so db/http spans
         // made inside a job are attributed and slow/failed jobs surface. The HTTP

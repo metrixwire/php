@@ -4,7 +4,7 @@ Tags: apm, performance, monitoring, observability, database
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.4.2
+Stable tag: 1.5.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -128,6 +128,14 @@ so signing back in later picks that project up instead of starting a new one.
 6. Settings: project name, collection toggles, query capture, the endpoint in force and API key rotation.
 
 == Changelog ==
+
+= 1.5.0 =
+* The issue page explains each issue in full: why it was flagged (with your thresholds), the evidence
+  from the latest occurrence (status code, exception and where it was thrown, duration, request path),
+  the related query and stack trace.
+* New activity chart for the last 30 days, the concrete paths behind a route and the latest occurrences.
+* Requests now report their HTTP status code, and a fatal error is recorded as the request's exception.
+* Tested on WordPress 6.0 (PHP 8.1) and 7.1 (PHP 8.3).
 
 = 1.4.2 =
 * A token MetrixWire no longer recognises is now checked on every screen without the one-minute cache,

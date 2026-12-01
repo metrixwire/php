@@ -2,14 +2,14 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: MetrixWire APM 1.4.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
+"Project-Id-Version: MetrixWire APM 1.4.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/metrixwire-apm\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T08:48:02+00:00\n"
+"POT-Creation-Date: 2026-12-01T08:50:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: metrixwire-apm\n"
@@ -306,12 +306,12 @@ msgstr ""
 msgid "%s vs previous 7 days"
 msgstr ""
 
-#: includes/class-view.php:136
+#: includes/class-view.php:137
 msgid "Issues per day over the last 7 days"
 msgstr ""
 
 #. translators: 1: number of issues, 2: severity label, 3: date.
-#: includes/class-view.php:163
+#: includes/class-view.php:164
 #, php-format
 msgid "%1$s %2$s on %3$s"
 msgstr ""
@@ -560,6 +560,7 @@ msgid "From severity"
 msgstr ""
 
 #: includes/views/alerts.php:86
+#: includes/views/issue-detail.php:216
 msgid "Status"
 msgstr ""
 
@@ -701,59 +702,163 @@ msgstr ""
 msgid "No affected routes yet."
 msgstr ""
 
-#: includes/views/issue-detail.php:17
+#: includes/views/issue-detail.php:18
 msgid "Issue detail"
 msgstr ""
 
-#: includes/views/issue-detail.php:24
+#: includes/views/issue-detail.php:25
 msgid "← Back to issues"
 msgstr ""
 
-#: includes/views/issue-detail.php:41
-msgid "Back to issues"
+#: includes/views/issue-detail.php:42
+msgid "HTTP status"
 msgstr ""
 
-#: includes/views/issue-detail.php:52
-msgid "Route"
+#: includes/views/issue-detail.php:45
+msgid "Exception"
 msgstr ""
 
-#: includes/views/issue-detail.php:56
-msgid "Detector"
-msgstr ""
-
-#: includes/views/issue-detail.php:60
-#: includes/views/issues.php:104
-msgid "Occurrences"
-msgstr ""
-
-#: includes/views/issue-detail.php:64
-msgid "First seen"
-msgstr ""
-
-#: includes/views/issue-detail.php:68
-#: includes/views/issues.php:105
-msgid "Last seen"
-msgstr ""
-
-#: includes/views/issue-detail.php:77
-msgid "What is happening"
-msgstr ""
-
-#: includes/views/issue-detail.php:81
-msgid "Suggested fix"
-msgstr ""
-
-#: includes/views/issue-detail.php:88
-msgid "Sample request"
+#: includes/views/issue-detail.php:48
+msgid "Thrown at"
 msgstr ""
 
 #. translators: %s: request duration in milliseconds.
-#: includes/views/issue-detail.php:95
+#: includes/views/issue-detail.php:52
+#: includes/views/issue-detail.php:217
+msgid "Duration"
+msgstr ""
+
+#. translators: %s: request duration in milliseconds.
+#: includes/views/issue-detail.php:52
+#: includes/views/issue-detail.php:235
+#: includes/views/issue-detail.php:256
 #, php-format
 msgid "%s ms"
 msgstr ""
 
-#: includes/views/issue-detail.php:105
+#: includes/views/issue-detail.php:55
+msgid "Operations before failing"
+msgstr ""
+
+#: includes/views/issue-detail.php:58
+msgid "Count in one request"
+msgstr ""
+
+#: includes/views/issue-detail.php:61
+msgid "Row count"
+msgstr ""
+
+#. translators: %s: memory in megabytes.
+#: includes/views/issue-detail.php:65
+msgid "Memory"
+msgstr ""
+
+#. translators: %s: memory in megabytes.
+#: includes/views/issue-detail.php:65
+#, php-format
+msgid "%s MB"
+msgstr ""
+
+#: includes/views/issue-detail.php:68
+msgid "Response size"
+msgstr ""
+
+#: includes/views/issue-detail.php:71
+msgid "Request path"
+msgstr ""
+
+#: includes/views/issue-detail.php:104
+msgid "Back to issues"
+msgstr ""
+
+#: includes/views/issue-detail.php:115
+msgid "Route"
+msgstr ""
+
+#: includes/views/issue-detail.php:119
+msgid "Detector"
+msgstr ""
+
+#: includes/views/issue-detail.php:123
+msgid "Affected requests"
+msgstr ""
+
+#: includes/views/issue-detail.php:127
+msgid "First seen"
+msgstr ""
+
+#: includes/views/issue-detail.php:131
+#: includes/views/issues.php:105
+msgid "Last seen"
+msgstr ""
+
+#: includes/views/issue-detail.php:140
+msgid "What is happening"
+msgstr ""
+
+#: includes/views/issue-detail.php:144
+msgid "Why this was flagged:"
+msgstr ""
+
+#: includes/views/issue-detail.php:150
+msgid "Suggested fix"
+msgstr ""
+
+#: includes/views/issue-detail.php:157
+msgid "Evidence from the latest occurrence"
+msgstr ""
+
+#: includes/views/issue-detail.php:171
+msgid "Related query or call"
+msgstr ""
+
+#: includes/views/issue-detail.php:175
+msgid "Stack trace"
+msgstr ""
+
+#: includes/views/issue-detail.php:182
+msgid "Activity in the last 30 days"
+msgstr ""
+
+#. translators: %s: number of affected requests.
+#: includes/views/issue-detail.php:187
+#, php-format
+msgid "%s affected request"
+msgid_plural "%s affected requests"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/views/issue-detail.php:195
+msgid "Affected requests per day over the last 30 days"
+msgstr ""
+
+#: includes/views/issue-detail.php:199
+msgid "Concrete paths seen"
+msgstr ""
+
+#: includes/views/issue-detail.php:210
+msgid "Recent occurrences"
+msgstr ""
+
+#: includes/views/issue-detail.php:214
+msgid "When"
+msgstr ""
+
+#: includes/views/issue-detail.php:215
+msgid "Request"
+msgstr ""
+
+#: includes/views/issue-detail.php:249
+msgid "Sample request"
+msgstr ""
+
+#. translators: %s: HTTP status code.
+#: includes/views/issue-detail.php:265
+#, php-format
+msgid "HTTP %s"
+msgstr ""
+
+#: includes/views/issue-detail.php:276
 msgid "No database queries were captured for this trace."
 msgstr ""
 
@@ -827,6 +932,10 @@ msgstr ""
 
 #: includes/views/issues.php:102
 msgid "Type"
+msgstr ""
+
+#: includes/views/issues.php:104
+msgid "Occurrences"
 msgstr ""
 
 #. translators: %s: total number of issues matching the filters.

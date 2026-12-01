@@ -111,9 +111,10 @@ final class View {
 	/**
 	 * Stacked column chart of issues per day, as inline SVG.
 	 *
-	 * @param array<int, array<string, mixed>> $days Rows of `{ date, critical, high, medium, low }`.
+	 * @param array<int, array<string, mixed>> $days  Rows of `{ date, critical, high, medium, low }`.
+	 * @param string                           $label Accessible description of the chart.
 	 */
-	public static function day_chart( array $days ): string {
+	public static function day_chart( array $days, string $label = '' ): string {
 		if ( empty( $days ) ) {
 			return '';
 		}
@@ -133,7 +134,7 @@ final class View {
 		$svg = sprintf(
 			'<svg class="mw-chart" viewBox="0 0 100 %1$d" preserveAspectRatio="none" role="img" aria-label="%2$s">',
 			$height,
-			esc_attr__( 'Issues per day over the last 7 days', 'metrixwire-apm' )
+			esc_attr( '' !== $label ? $label : __( 'Issues per day over the last 7 days', 'metrixwire-apm' ) )
 		);
 
 		foreach ( array_values( $days ) as $index => $day ) {
