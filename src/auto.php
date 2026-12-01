@@ -106,7 +106,7 @@ register_shutdown_function(static function (): void {
     $err = error_get_last();
     $fatal = [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR];
     if ($err !== null && in_array($err['type'], $fatal, true)) {
-        MetrixWire::captureException(new \ErrorException($err['message'], 0, $err['type'], $err['file'], $err['line']));
+        MetrixWire::captureFatalError($err);
         MetrixWire::endTrace(500);
     } else {
         MetrixWire::endTrace();

@@ -138,6 +138,53 @@ final class MetrixWire
     }
 
     /**
+     * Record a fatal error from error_get_last() as the trace's exception.
+     *
+     * For an uncaught throwable PHP folds everything into the message —
+     * "Uncaught TypeError: msg in file:line\nStack trace:\n#0 …\n  thrown" —
+     * and an ErrorException built at shutdown only carries the shutdown
+     * handler's own frames. The type, message and the original stack are
+     * taken back out of the message instead.
+     *
+     * @param array{type: int, message: string, file: string, line: int} $err
+     */
+    public static function captureFatalError(array $err): void
+    {
+        $i = self::instance();
+        if (! $i->enabled || $i->trace === null) {
+            return;
+        }
+        $message = (string) ($err['message'] ?? '');
+        $type = 'FatalError';
+        $frames = [];
+        $parts = preg_split('/\R\s*Stack trace:\R/', $message, 2);
+        if (is_array($parts) && count($parts) === 2) {
+            $message = $parts[0];
+            foreach (preg_split('/\R/', $parts[1]) ?: [] as $frame) {
+                $frame = trim($frame);
+                if ($frame !== '' && $frame !== 'thrown' && count($frames) < 7) {
+                    $frames[] = $frame;
+                }
+            }
+        }
+        if (preg_match('/^Uncaught ([\w\\\\]+):\s*(.*)$/s', $message, $m) === 1) {
+            $type = substr((string) strrchr('\\'.$m[1], '\\'), 1);
+            $message = $m[2];
+        }
+        // "… in /path/file.php:12" names the throw site; keep it in the stack, not the message.
+        $message = (string) preg_replace('/ in \S+:\d+$/', '', trim($message));
+
+        $meta = $i->trace->meta ?? [];
+        $meta['exception'] = [
+            'type' => $type,
+            'message' => $message,
+            'stack' => implode("\n", array_merge(['at '.($err['file'] ?? '').':'.($err['line'] ?? 0)], $frames)),
+        ];
+        $i->trace->meta = $meta;
+        $i->trace->status = 'error';
+    }
+
+    /**
      * Remember an exception the framework caught and logged (Laravel's handler
      * reports through the logger, then renders a 500). It is attached as the
      * trace's exception — marked `handled` — only if the request ends with a

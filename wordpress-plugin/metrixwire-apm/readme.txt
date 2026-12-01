@@ -4,7 +4,7 @@ Tags: apm, performance, monitoring, observability, database
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -26,7 +26,7 @@ instead. A site that started with a quick start can be moved to an existing acco
 From then on everything lives in wp-admin:
 
 * **Dashboard** — issue counts and their 7-day trend, a per-day chart, top issues, worst-affected routes, plan usage.
-* **Issues** — every detection, filterable by severity, time range and route, with a detail view showing the sample request and each database query as a waterfall.
+* **Issues** — every detection, filterable by severity, time range and route. Each one explains why it was flagged, shows the evidence (status code, exception, stack trace, the query involved), a 30-day activity chart, its latest occurrences and the sample request with each database query as a waterfall.
 * **Alerts** — email or webhook rules for this site, with a test send.
 * **Settings** — project name, collection toggles, query capture, API key rotation.
 * **Account** — set the account's email and password, see its plan and this month's trace usage, sign the site out.
@@ -120,14 +120,18 @@ so signing back in later picks that project up instead of starting a new one.
 
 == Screenshots ==
 
-1. Connect: one button creates the account, its project and its API key — no email, no password, no URL to enter.
+1. Connect: one click starts monitoring. Or sign in, or use an API key.
 2. Dashboard: issue counts and their 7-day trend, a per-day chart, top issues, worst-affected routes and plan usage.
 3. Issues: every detection on this site, filterable by severity, time range and route.
 4. Issue detail: what was detected, a suggested fix, and the sample request with each database query as a waterfall.
 5. Alerts: email or webhook rules for this site, with a test send.
-6. Settings: project name, collection toggles, query capture, the endpoint in force and API key rotation.
+6. Settings: project name, collection toggles, query capture and API key rotation.
 
 == Changelog ==
+
+= 1.5.1 =
+* A fatal error now shows its real type (for example `Error` or `TypeError`), a one-line message and
+  the stack where it was thrown, instead of the whole stack folded into the message.
 
 = 1.5.0 =
 * The issue page explains each issue in full: why it was flagged (with your thresholds), the evidence

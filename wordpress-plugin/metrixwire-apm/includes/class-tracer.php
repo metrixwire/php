@@ -93,7 +93,7 @@ final class Tracer {
 		// last error is the only place it is still visible.
 		$error = error_get_last();
 		if ( null !== $error && in_array( $error['type'], array( E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR ), true ) ) {
-			MetrixWire::captureException( new \ErrorException( $error['message'], 0, $error['type'], $error['file'], $error['line'] ) );
+			MetrixWire::captureFatalError( $error );
 			MetrixWire::endTrace( 500 );
 		} else {
 			MetrixWire::endTrace();
