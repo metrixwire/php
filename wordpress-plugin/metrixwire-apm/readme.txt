@@ -4,7 +4,7 @@ Tags: apm, performance, monitoring, observability, database
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -128,6 +128,10 @@ so signing back in later picks that project up instead of starting a new one.
 6. Settings: project name, collection toggles, query capture and API key rotation.
 
 == Changelog ==
+
+= 1.5.2 =
+* No change to the plugin itself. This release fixes the Node.js SDK (mysql2 pool queries) and the Python SDK
+  (traces were refused by Cloudflare), so every SDK shares one version number again.
 
 = 1.5.1 =
 * A fatal error now shows its real type (for example `Error` or `TypeError`), a one-line message and
