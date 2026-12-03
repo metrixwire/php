@@ -17,6 +17,7 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( \MetrixWire\MetrixWire::class, false ) ) {
 	require_once __DIR__ . '/sdk/Span.php';
 	require_once __DIR__ . '/sdk/Trace.php';
+	require_once __DIR__ . '/sdk/Visitor.php';
 	require_once __DIR__ . '/sdk/Transport.php';
 	require_once __DIR__ . '/sdk/MetrixWire.php';
 }

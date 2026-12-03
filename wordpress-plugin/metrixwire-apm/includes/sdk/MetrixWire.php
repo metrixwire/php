@@ -21,6 +21,12 @@ final class MetrixWire
 
     private int $timeoutMs = 3000;
 
+    /** Free-form label for where this app runs (production, staging, …). */
+    private string $environment = '';
+
+    /** Forward request context (client IP, user agent, …) so the dashboard can show who the traffic is. */
+    private bool $captureVisitor = true;
+
     private ?Trace $trace = null;
 
     private bool $sent = false;
@@ -38,7 +44,7 @@ final class MetrixWire
     }
 
     /**
-     * @param array{apiKey?: string, endpoint?: string, enabled?: bool, timeoutMs?: int} $config
+     * @param array{apiKey?: string, endpoint?: string, enabled?: bool, timeoutMs?: int, environment?: string, captureVisitor?: bool} $config
      */
     public static function init(array $config): void
     {
@@ -47,6 +53,19 @@ final class MetrixWire
         $i->endpoint = (string) ($config['endpoint'] ?? $i->endpoint);
         $i->timeoutMs = (int) ($config['timeoutMs'] ?? $i->timeoutMs);
         $i->enabled = ($config['enabled'] ?? true) && $i->apiKey !== '';
+        // Zero-config: METRIXWIRE_ENVIRONMENT / METRIXWIRE_VISITOR are picked up wherever the app keeps its env.
+        $i->environment = substr(trim((string) ($config['environment'] ?? self::envVar('METRIXWIRE_ENVIRONMENT'))), 0, 64);
+        $i->captureVisitor = (bool) ($config['captureVisitor'] ?? ! in_array(strtolower(trim(self::envVar('METRIXWIRE_VISITOR'))), ['off', 'false', '0', 'no'], true));
+    }
+
+    private static function envVar(string $name): string
+    {
+        $v = getenv($name);
+        if ($v === false || $v === '') {
+            $v = $_ENV[$name] ?? $_SERVER[$name] ?? '';
+        }
+
+        return is_string($v) ? $v : '';
     }
 
     public static function isEnabled(): bool
@@ -63,6 +82,12 @@ final class MetrixWire
         }
         $now = microtime(true);
         $i->trace = new Trace($route, $method, self::iso($now), $now);
+        if ($i->captureVisitor && PHP_SAPI !== 'cli') {
+            $visitor = Visitor::fromServer($_SERVER);
+            if ($visitor !== null) {
+                $i->trace->meta = ['visitor' => $visitor];
+            }
+        }
         $i->sent = false;
         $i->logged = null;
     }
@@ -264,7 +289,7 @@ final class MetrixWire
         }
         $i->sent = true;
         try {
-            (new Transport($i->endpoint, $i->apiKey, $i->timeoutMs))->send([$i->trace->toArray()]);
+            (new Transport($i->endpoint, $i->apiKey, $i->timeoutMs, $i->environment))->send([$i->trace->toArray()]);
         } catch (\Throwable $e) {
             // swallow
         }

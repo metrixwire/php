@@ -14,6 +14,7 @@ final class Transport
         private string $endpoint,
         private string $apiKey,
         private int $timeoutMs = 3000,
+        private string $environment = '',
     ) {
     }
 
@@ -30,7 +31,11 @@ final class Transport
             $url .= '/ingest';
         }
 
-        $body = json_encode(['traces' => $traces]);
+        $payload = ['traces' => $traces];
+        if ($this->environment !== '') {
+            $payload['environment'] = $this->environment;
+        }
+        $body = json_encode($payload);
         if ($body === false) {
             return;
         }

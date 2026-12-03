@@ -4,7 +4,7 @@ Tags: apm, performance, monitoring, observability, database
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.5.2
+Stable tag: 1.6.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -86,7 +86,7 @@ by the payment provider.
 
 = Can I configure this via wp-config.php instead? =
 
-Yes. Define `METRIXWIRE_KEY`, `METRIXWIRE_ENDPOINT`, and optionally `METRIXWIRE_ENABLED` as constants in
+Yes. Define `METRIXWIRE_KEY`, and optionally `METRIXWIRE_ENABLED` or `METRIXWIRE_ENVIRONMENT`, as constants in
 `wp-config.php` — they take precedence over the saved settings, and the fields they cover are shown
 read-only. A site configured this way traces without connecting, though the in-dashboard screens still
 need a connection, since reading data back takes its own credential.
@@ -128,6 +128,15 @@ so signing back in later picks that project up instead of starting a new one.
 6. Settings: project name, collection toggles, query capture and API key rotation.
 
 == Changelog ==
+
+= 1.6.0 =
+* Each request now reports who made it — device, browser, operating system, country and city, and network type —
+  so the dashboard can show where traffic comes from and which visitors are affected by an issue. The visitor's
+  IP address is only used for the lookup and is never stored. Define `METRIXWIRE_VISITOR` as `off` in
+  `wp-config.php` to turn this off.
+* The site's environment is reported too: WordPress's own environment type (`production`, `staging`, …), or
+  whatever you set with `METRIXWIRE_ENVIRONMENT`, so staging copies stay apart from the live site.
+* No MetrixWire URL needs to be configured anywhere: the hosted service is the default.
 
 = 1.5.2 =
 * No change to the plugin itself. This release fixes the Node.js SDK (mysql2 pool queries) and the Python SDK

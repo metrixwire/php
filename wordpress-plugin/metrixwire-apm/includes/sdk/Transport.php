@@ -24,6 +24,7 @@ final class Transport {
 		private string $endpoint,
 		private string $api_key,
 		private int $timeout_ms = 3000,
+		private string $environment = '',
 	) {
 	}
 
@@ -35,7 +36,12 @@ final class Transport {
 			return;
 		}
 
-		$body = wp_json_encode( array( 'traces' => $traces ) );
+		$payload = array( 'traces' => $traces );
+		if ( '' !== $this->environment ) {
+			$payload['environment'] = $this->environment;
+		}
+
+		$body = wp_json_encode( $payload );
 
 		if ( false === $body ) {
 			return;

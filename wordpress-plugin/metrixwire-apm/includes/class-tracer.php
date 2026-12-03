@@ -53,6 +53,17 @@ final class Tracer {
 		return $connection->capture_queries() && $connection->is_tracing() ? 'on' : 'off';
 	}
 
+	/** The environment this site reports: wp-config constant, then env var, then WordPress's own environment type. */
+	private static function environment(): string {
+		if ( defined( 'METRIXWIRE_ENVIRONMENT' ) ) {
+			return (string) METRIXWIRE_ENVIRONMENT;
+		}
+
+		$from_env = getenv( 'METRIXWIRE_ENVIRONMENT' );
+
+		return is_string( $from_env ) && '' !== $from_env ? $from_env : wp_get_environment_type();
+	}
+
 	public function register(): void {
 		// Every value comes from Connection, which already resolves wp-config.php
 		// constants over saved options — so a constant-configured site and a
@@ -62,6 +73,8 @@ final class Tracer {
 				'apiKey'   => $this->connection->api_key(),
 				'endpoint' => $this->connection->endpoint(),
 				'enabled'  => $this->connection->is_tracing(),
+				// A staging copy that sets WP_ENVIRONMENT_TYPE (or METRIXWIRE_ENVIRONMENT) reports as such.
+				'environment' => self::environment(),
 			)
 		);
 

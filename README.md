@@ -12,7 +12,6 @@ Add to your environment:
 
 ```dotenv
 METRIXWIRE_KEY=mw_xxx
-METRIXWIRE_ENDPOINT=https://metrixwire.com
 ```
 
 Then pick the integration for your stack — each one is automatic once wired.
@@ -61,7 +60,6 @@ Two options, same underlying SDK:
 
   ```php
   define('METRIXWIRE_KEY', 'mw_xxx');
-  define('METRIXWIRE_ENDPOINT', 'https://metrixwire.com');
   ```
 
 Both variants turn `SAVEQUERIES` on themselves when tracing is active, so per-query spans need no
@@ -91,8 +89,10 @@ $pdo = new \MetrixWire\PDO($dsn, $user, $pass); // instead of new \PDO(...)
 | Env | Default | Notes |
 |---|---|---|
 | `METRIXWIRE_KEY` | *(empty)* | Project API key. Empty = SDK disabled. |
-| `METRIXWIRE_ENDPOINT` | `https://metrixwire.com` | API base URL (a full `/ingest` URL also works). |
+| `METRIXWIRE_ENDPOINT` | `https://metrixwire.com` | API base URL (a full `/ingest` URL also works). Only needed for a self-hosted instance — the default is MetrixWire. |
 | `METRIXWIRE_ENABLED` | `true` | Set to `false` to disable entirely. |
+| `METRIXWIRE_ENVIRONMENT` | *(none)* | Free-form label for where the app runs (`production`, `staging`, a client's name…). Data and issues are then kept per environment. |
+| `METRIXWIRE_VISITOR` | `on` | Set to `off` to stop forwarding visitor details (device, language, location headers). The IP address is never stored. |
 
 ## Non-blocking
 
